@@ -1,36 +1,35 @@
-// Standalone port of the concept's component logic ("Parrish Option 1 - Masthead", originally a
+// Standalone port of the concept's component logic ("Parrish Redesign", originally a
 // DCLogic class that needed the design tool's support.js runtime). Behavior is unchanged.
 (() => {
   'use strict';
-  const root = document.getElementById('top');
-  const track = document.getElementById('track'), bar = document.getElementById('bar');
+  const $ = id => document.getElementById(id);
+  const root = $('root'), header = $('header'), spacer = $('spacer');
+  const marq = $('marq'), track = $('track'), bar = $('bar'), count = $('count');
+  const motion = true; // concept prop "motion" (default true)
   const state = { menuOpen: false, searchOpen: false };
+  let mx = 0, lastY = 0, counted = false;
 
   // <sc-if> blocks driven by component state
   const show = (name, on) => document.querySelectorAll(`[data-state="${name}"]`).forEach(el => { el.hidden = !on; });
-  const setMenu = on => {
-    state.menuOpen = on; show('menuOpen', on);
-    root.querySelectorAll('[data-act="toggleMenu"][aria-expanded]').forEach(b => b.setAttribute('aria-expanded', String(on)));
-  };
-  const setSearch = on => {
-    state.searchOpen = on; show('searchOpen', on);
-    root.querySelectorAll('[data-act="toggleSearch"][aria-expanded]').forEach(b => b.setAttribute('aria-expanded', String(on)));
-  };
-  // EN / ES (the pressed style comes from .p-lang button[aria-pressed="true"])
+
+  // EN / ES toggle (styles from renderVals)
+  const lb = 'border:0;font:inherit;font-size:11px;font-weight:700;letter-spacing:.1em;padding:5px 9px;cursor:pointer;';
+  const ON = lb + 'background:#111;color:#fff', OFF = lb + 'background:#fff;color:#111';
   const setLang = lang => root.querySelectorAll('[data-act="setEn"],[data-act="setEs"]').forEach(b => {
-    b.setAttribute('aria-pressed', String((b.dataset.act === 'setEn') === (lang === 'en')));
+    const on = (b.dataset.act === 'setEn') === (lang === 'en');
+    b.setAttribute('aria-pressed', String(on)); b.style.cssText = on ? ON : OFF;
   });
+
   // On View carousel arrows
   const scrollTrack = dir => {
-    if (!track) return;
-    const c = track.querySelector('[data-card]');
-    track.scrollBy({ left: dir * (c ? c.getBoundingClientRect().width + 20 : track.clientWidth * 0.6), behavior: 'smooth' });
+    const card = track.querySelector('a');
+    const step = card ? card.getBoundingClientRect().width + 32 : track.clientWidth * 0.8;
+    track.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
 
   const acts = {
-    toggleMenu: () => setMenu(!state.menuOpen),
-    closeMenu: () => setMenu(false),
-    toggleSearch: () => setSearch(!state.searchOpen),
+    toggleMenu: () => { state.menuOpen = !state.menuOpen; show('menuOpen', state.menuOpen); },
+    toggleSearch: () => { state.searchOpen = !state.searchOpen; show('searchOpen', state.searchOpen); },
     setEn: () => setLang('en'), setEs: () => setLang('es'),
     prev: () => scrollTrack(-1), next: () => scrollTrack(1),
     join: () => { show('joined', true); show('notJoined', false); },        // preview only — nothing is sent
@@ -41,41 +40,47 @@
     if (el && acts[el.dataset.act]) acts[el.dataset.act]();
   });
 
-  const motion = true; // concept prop "motion" (default true)
-  if (!motion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Count-up
+  function countUp() {
+    if (counted) return; counted = true;
+    const t0 = performance.now(), end = 3600;
+    const step = t => {
+      const p = Math.min(1, (t - t0) / 1800), e = 1 - Math.pow(1 - p, 3);
+      count.textContent = Math.round(end * e).toLocaleString() + (p === 1 ? '+' : '');
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
 
-  // Staggered reveal on scroll
-  const ease = 'cubic-bezier(.2,.7,.2,1)';
-  const rv = [...root.querySelectorAll('[data-reveal]')];
+  // Reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; const el = e.target; io.unobserve(el);
-    el.style.opacity = '1'; el.style.transform = 'none';
-    setTimeout(() => { el.style.transition = el.dataset.ot || ''; }, 1400 + (+el.dataset.d || 0));
-  }), { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
-  rv.forEach(el => {
-    const s = [...el.parentElement.children].filter(c => c.hasAttribute('data-reveal'));
-    const d = Math.min(s.indexOf(el), 5) * 110; el.dataset.d = d; el.dataset.ot = el.style.transition;
-    el.style.opacity = '0'; el.style.transform = 'translateY(48px)';
-    el.style.transition = `opacity 900ms ${ease} ${d}ms, transform 1200ms ${ease} ${d}ms`;
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    if (el === count) { countUp(); } else { el.style.opacity = 1; el.style.transform = 'none'; }
+    io.unobserve(el);
+  }), { threshold: 0.12 });
+  root.querySelectorAll('[data-reveal]').forEach(el => {
+    const d = el.dataset.delay || 0;
+    el.style.opacity = 0; el.style.transform = 'translateY(40px)';
+    el.style.transition = `opacity 1s cubic-bezier(.2,.7,.2,1) ${d}ms, transform 1s cubic-bezier(.2,.7,.2,1) ${d}ms, background .3s, color .3s`;
     io.observe(el);
   });
+  if (count) io.observe(count);
 
-  // Parallax images, scroll-velocity marquee, carousel progress bar
-  const par = [...root.querySelectorAll('[data-parallax]')];
-  const mqEl = root.querySelector('[data-marquee]');
-  const mq = mqEl ? mqEl.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], { duration: 40000, iterations: Infinity }) : null;
-  let ly = scrollY, v = 0;
+  // Frame loop: hide header on scroll-down, size the header spacer, carousel progress, ticker
   const tick = () => {
-    const vh = innerHeight;
-    par.forEach(el => {
-      const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
-      el.style.transform = `translate3d(0,${((r.top + r.height / 2 - vh / 2) * -el.dataset.parallax).toFixed(1)}px,0) scale(1.22)`;
-    });
-    if (mq) { v = v * 0.9 + Math.abs(scrollY - ly) * 0.1; ly = scrollY; mq.playbackRate = 1 + Math.min(v / 4, 6); }
-    if (track && bar) {
-      const vis = Math.min(1, track.clientWidth / track.scrollWidth), max = Math.max(1, track.scrollWidth - track.clientWidth);
-      bar.style.transform = `scaleX(${vis + (1 - vis) * (track.scrollLeft / max)})`;
+    const y = window.scrollY || document.documentElement.scrollTop;
+    if (header && !state.menuOpen && !state.searchOpen) {
+      header.style.transform = (y > lastY + 2 && y > 300) ? 'translateY(-100%)' : (y < lastY - 2 || y < 300 ? 'none' : header.style.transform);
     }
+    lastY = y;
+    if (header && spacer) { const hh = header.offsetHeight + 'px'; if (spacer.style.height !== hh) spacer.style.height = hh; }
+    if (track && bar) {
+      const max = Math.max(1, track.scrollWidth - track.clientWidth);
+      const vis = Math.min(1, track.clientWidth / track.scrollWidth);
+      bar.style.transform = `scaleX(${Math.max(vis, Math.min(1, vis + (1 - vis) * (track.scrollLeft / max)))})`;
+    }
+    if (marq && motion) { mx -= 0.6; const w = marq.scrollWidth / 2; if (w && -mx > w) mx += w; marq.style.transform = `translate3d(${mx}px,0,0)`; }
     requestAnimationFrame(tick);
   };
   tick();

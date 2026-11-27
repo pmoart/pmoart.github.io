@@ -1,18 +1,15 @@
-// Standalone port of the concept's component logic (originally a DCLogic class
-// that needed the design tool's support.js runtime). Behavior is unchanged.
+// Standalone port of the concept's component logic ("Parrish Option 1 - Masthead", originally a
+// DCLogic class that needed the design tool's support.js runtime). Behavior is unchanged;
+// the responsive event columns (evCols) are handled in CSS.
 (() => {
   'use strict';
-  const track = document.getElementById('track');
+  const root = document.getElementById('top'), track = document.getElementById('track');
   const scroll = dir => { if (track) track.scrollBy({ left: dir * track.clientWidth * 0.6, behavior: 'smooth' }); };
-  document.getElementById('prev').addEventListener('click', () => scroll(-1));
-  document.getElementById('next').addEventListener('click', () => scroll(1));
+  root.querySelector('[data-act="prev"]').addEventListener('click', () => scroll(-1));
+  root.querySelector('[data-act="next"]').addEventListener('click', () => scroll(1));
 
   const motion = true; // concept prop "motion" (default true)
   if (!motion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  // Desktop concept only: the mobile concept (mobile.js) handles its own elements
-  const root = document.getElementById('top');
-  const active = matchMedia('(min-width: 768px)');
 
   // Staggered reveal on scroll
   const ease = 'cubic-bezier(.2,.7,.2,1)';
@@ -36,7 +33,6 @@
   const mq = mqEl ? mqEl.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], { duration: 40000, iterations: Infinity }) : null;
   let ly = scrollY, v = 0;
   const tick = () => {
-    if (!active.matches) { requestAnimationFrame(tick); return; }
     const vh = innerHeight;
     par.forEach(el => {
       const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parrish Art Museum — Redesign</title>
+<title>Parrish Art Museum — Homepage</title>
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="preload" href="./fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -13,601 +13,864 @@
 @font-face{font-family:'Montserrat';font-style:italic;font-weight:400;font-display:swap;src:url(./fonts/montserrat-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Montserrat';font-style:italic;font-weight:400;font-display:swap;src:url(./fonts/montserrat-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
-/* Concept styles (verbatim; rules shared by the desktop and mobile concepts) */
+/* Concept styles (verbatim) */
 html,body{margin:0;padding:0;background:#fff;color:#111;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
 a{color:inherit;text-decoration:none}
 a:hover{color:inherit;opacity:.7}
-@media (min-width:768px){
-  ::selection{background:#111;color:#fff}
-}
-@media (max-width:767px){
-  *{-webkit-tap-highlight-color:transparent}
-  html{scroll-behavior:smooth}
-  img{display:block;width:100%}
-  section[id]{scroll-margin-top:60px}
-}
+::selection{background:#65CBE1;color:#111}
+:focus-visible{outline:2px solid #111;outline-offset:3px}
+.pnav{display:flex;gap:clamp(14px,1.8vw,30px);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.pnav-item{position:relative;display:flex;align-items:center;height:100%}
+.pnav-top{display:block;padding:30px 0;border-bottom:3px solid transparent;white-space:nowrap}
+.pnav-item:hover .pnav-top,.pnav-item:focus-within .pnav-top{border-bottom-color:#65CBE1;opacity:1}
+.pnav-dd{position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:250px;background:#fff;color:#111;border-top:3px solid #65CBE1;box-shadow:0 18px 40px rgba(0,0,0,.12);padding:20px 24px 24px;display:none;flex-direction:column;gap:12px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;z-index:5}
+.pnav-dd-r{left:auto;right:0;transform:none}
+.pnav-dd-wide{min-width:460px;display:none;grid-template-columns:1fr 1fr;gap:12px 28px}
+.pnav-item:hover .pnav-dd,.pnav-item:focus-within .pnav-dd{display:flex}
+.pnav-item:hover .pnav-dd-wide,.pnav-item:focus-within .pnav-dd-wide{display:grid}
+.pnav-dd a:hover{opacity:1;color:#111;text-decoration:underline;text-decoration-color:#65CBE1;text-decoration-thickness:3px;text-underline-offset:4px}
+.pnav-sub{display:flex;flex-direction:column;gap:7px;padding:4px 0 2px 12px;border-left:2px solid #65CBE1;font-size:13px;color:#444}
+.pnav-note{font-size:12px;color:#5a5a5a;font-style:italic}
+.dots{background-image:radial-gradient(#111 30%,transparent 32%);background-size:22px 22px}
+.dots-sm{background-image:radial-gradient(#111 30%,transparent 32%);background-size:14px 14px}
+.dots-w{background-image:radial-gradient(#fff 30%,transparent 32%);background-size:22px 22px}
+.track{scrollbar-width:none;-ms-overflow-style:none}
+.track::-webkit-scrollbar{display:none}
+.arrow{width:56px;height:56px;border-radius:50%;border:1.5px solid #111;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,border-color .25s}
+.arrow:hover{background:#65CBE1;border-color:#65CBE1}
+.ev-row:hover{background:#65CBE1;color:#111;opacity:1}
+.soc{width:44px;height:44px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s}
+.soc:hover{background:#fff;color:#111;opacity:1}
+.soc-f{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);color:#fff;display:flex;align-items:center;justify-content:center}
+.soc-f:hover{background:#65CBE1;border-color:#65CBE1;color:#111;opacity:1}
+@media (max-width:1180px){[data-r~="r65"]{display:none !important}[data-r~="r90"]{display:flex !important}[data-r~="r91"]{grid-template-columns:auto 1fr !important}[data-r~="r92"]{justify-self:start !important}}
+@media (max-width:700px){[data-r~="r64"]{padding:0 16px !important}[data-r~="r93"]{display:none !important}[data-r~="r94"]{padding:16px 0 !important}[data-r~="r95"]{font-size:22px !important}[data-r~="r68"]{margin-top:40px !important}[data-r~="r96"]{height:58svh !important}[data-r~="r73"]{padding:64px 20px !important}[data-r~="r74"]{font-size:15px !important}[data-r~="r76"]{width:78vw !important}[data-r~="r77"]{height:48svh !important}[data-r~="r78"]{width:70vw !important;height:48svh !important}[data-r~="r79"]{grid-template-columns:52px 84px minmax(0,1fr) !important;gap:10px 14px !important;align-items:start !important;padding:20px 4px !important}[data-r~="r80"]{grid-column:3 !important;font-size:13px !important}[data-r~="r97"]{width:84px !important;height:64px !important}[data-r~="r82"]{padding:64px 20px 28px !important}[data-r~="r98"]{display:none !important}}
 
-/* Desktop concept below 768px is swapped for the mobile concept */
-@media (max-width:767px){.v-dsk{display:none!important}}
-@media (min-width:768px){.v-mob{display:none!important}}
-
-/* Standalone runtime: image slots, hover/active states, conditional blocks */
+/* Standalone runtime: state toggles and hover states */
 [hidden]{display:none!important}
-.act-dark:active{background:#111!important;color:#fff!important}
-.v-mob summary::-webkit-details-marker{display:none}
-.slot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.hv-dark:hover{background:#111!important;color:#fff!important;opacity:1!important}
-.hv-ev:hover{background:#111!important;color:#fff!important;opacity:1!important;padding-left:28px!important}
-.hv-op1:hover{opacity:1!important}
-.hv-op85:hover{opacity:.85!important}
-.hv-light:hover{background:#fff!important;color:#111!important;opacity:1!important}
+.hv-1:hover{opacity:1!important;background:#f6f6f6!important}
+.hv-2:hover{opacity:1!important}
+.hv-3:hover{opacity:.9!important}
+.hv-4:hover{opacity:.85!important}
+.hv-5:hover{background:#fff!important;color:#111!important;opacity:1!important}
 </style>
 </head>
 <body>
-<div id="root" class="v-dsk" style="font-family:'Montserrat','Helvetica Neue',Helvetica,Arial,sans-serif;background:#fff;color:#111;overflow-x:clip">
+<div id="root" style="font-family:'Montserrat','Helvetica Neue',Helvetica,Arial,sans-serif;background:#fff;color:#111;overflow-x:clip">
 
-  <header id="hdr" style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px clamp(20px,4vw,56px);background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.08);transition:transform .5s cubic-bezier(.2,.7,.2,1)">
-    <a href="#top" style="display:flex;flex-direction:column;line-height:1;font-weight:800;letter-spacing:.18em;font-size:15px">
-      <span>PARRISH</span>
-      <span style="font-weight:400;font-size:10px;letter-spacing:.32em;margin-top:5px">ART MUSEUM</span>
-    </a>
-    <nav style="display:flex;gap:clamp(14px,2.2vw,34px);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap;justify-content:center">
-      <a href="#visit">Visit</a>
-      <a href="#on-view">Exhibitions</a>
-      <a href="#events">Programs</a>
-      <a href="#collection">Collection</a>
-    </nav>
-    <div style="display:flex;gap:10px;align-items:center">
-      <a href="#visit" class="hv-dark" style="padding:11px 18px;border:1px solid #111;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Tickets</a>
-      <button type="button" data-menu-toggle style="padding:11px 18px;background:#111;color:#fff;border:0;font:inherit;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;display:flex;gap:10px;align-items:center">
+  <!-- HEADER: utility bar + centered logo between split navigation -->
+  <header id="header" style="position:fixed;top:0;left:0;right:0;z-index:50;background:#fff;border-bottom:1px solid rgba(0,0,0,.1);transition:transform .5s cubic-bezier(.2,.7,.2,1)">
+    <div data-r="r64" style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 clamp(20px,4vw,56px);height:42px;border-bottom:1px solid rgba(0,0,0,.08);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase">
+      <span data-r="r93" style="display:flex;gap:10px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:#65CBE1"></span>Open Thursday – Monday · 11 AM – 5 PM</span>
+      <div style="display:flex;gap:16px;align-items:center;margin-left:auto">
+        <button type="button" data-act="toggleSearch" aria-label="Search" style="background:none;border:0;padding:6px;cursor:pointer;color:#111;display:flex">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"></circle><path d="M16 16l5.5 5.5"></path></svg>
+        </button>
+        <div role="group" aria-label="Language" style="display:flex;border:1px solid #111">
+          <button type="button" data-act="setEn" aria-pressed="true" style="border:0;font:inherit;font-size:11px;font-weight:700;letter-spacing:.1em;padding:5px 9px;cursor:pointer;background:#111;color:#fff">EN</button>
+          <button type="button" data-act="setEs" aria-pressed="false" style="border:0;font:inherit;font-size:11px;font-weight:700;letter-spacing:.1em;padding:5px 9px;cursor:pointer;background:#fff;color:#111">ES</button>
+        </div>
+        <a data-r="r98" href="#visit">Become a Member</a>
+        <a href="#visit" style="background:#65CBE1;color:#111;padding:8px 14px;font-weight:700">Tickets</a>
+      </div>
+    </div>
+    <div data-r="r64 r91" style="display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:24px;padding:0 clamp(20px,4vw,56px)">
+      <nav data-r="r65" aria-label="Main, left" class="pnav" style="justify-self:end">
+        
+          <div class="pnav-item">
+            <a class="pnav-top" href="#top">Visit</a>
+            <div class="pnav-dd">
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Plan Your Visit</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Explore for Free</a>
+                  <span class="pnav-note">Creativity Lounge, Gift Shop, Café, The Meadows &amp; Grounds</span>
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Become a Member</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Shop + Dine</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Accessibility</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Free Digital Guide</a>
+                  <span class="pnav-note">Bloomberg Connects</span>
+                </div>
+              
+            </div>
+          </div>
+        
+          <div class="pnav-item">
+            <a class="pnav-top" href="#top">Exhibitions</a>
+            <div class="pnav-dd">
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">On View</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Upcoming Exhibitions</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Past Exhibitions</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">The Meadow</a>
+                  <span class="pnav-note">Outdoor Sculpture, Façade Projects &amp; Local Ecology</span>
+                </div>
+              
+            </div>
+          </div>
+        
+          <div class="pnav-item">
+            <a class="pnav-top" href="#top">Programs &amp; Events</a>
+            <div class="pnav-dd">
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Calendar</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Talks + Tours</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Member Events + Openings</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Art Classes + Workshops</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Music + Film</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Celebrate + Support</a>
+                  <span class="pnav-note">Art Splash, Spring Fling &amp; the Gala</span>
+                </div>
+              
+            </div>
+          </div>
+        
+          <div class="pnav-item">
+            <a class="pnav-top" href="#top">Education</a>
+            <div class="pnav-dd">
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Children + Families</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Teens</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">School Programs</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Summer Camp</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Student Exhibition</a>
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600;font-style:italic">ACCESS PARRISH</a>
+                  
+                </div>
+              
+            </div>
+          </div>
+        
+      </nav>
+      <a data-r="r92 r94" href="#top" aria-label="Parrish Art Museum home" style="justify-self:center;display:flex;flex-direction:column;align-items:center;line-height:1;padding:18px 0">
+        <span data-r="r95" style="font-weight:800;letter-spacing:.2em;font-size:32px;margin-right:-.2em">PARRISH</span>
+        <span style="font-weight:500;font-size:12px;letter-spacing:.46em;margin-top:8px;margin-right:-.46em">ART MUSEUM</span>
+      </a>
+      <nav data-r="r65" aria-label="Main, right" class="pnav" style="justify-self:start">
+        
+          <div class="pnav-item">
+            <a class="pnav-top" href="#top">About</a>
+            <div class="pnav-dd">
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Mission + History</a>
+                  
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Staff + Trustees</a>
+                  
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Architecture + Landscape</a>
+                  
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Annual Reports</a>
+                  
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">News</a>
+                  
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Opportunities</a>
+                  
+                  
+                </div>
+              
+            </div>
+          </div>
+        
+          <div class="pnav-item">
+            <a class="pnav-top" href="#top">Art &amp; Artists</a>
+            <div class="pnav-dd">
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Art</a>
+                  
+                  <span class="pnav-note">Permanent Collection</span>
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Artists</a>
+                  
+                  <span class="pnav-note">Map of Artist Places on the East End</span>
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Publications</a>
+                  
+                  
+                </div>
+              
+            </div>
+          </div>
+        
+          <div class="pnav-item">
+            <a class="pnav-top" href="#top">Join &amp; Give</a>
+            <div class="pnav-dd pnav-dd-r">
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Become a Member</a>
+                  
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Resident Pass Program</a>
+                  
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Ways to Give</a>
+                  
+                    <div class="pnav-sub">
+                      <a href="#top">Annual Fund</a><a href="#top">Membership</a><a href="#top">Gifts of Art</a><a href="#top">Support a Program or Exhibition</a><a href="#top">Corporate Engagement</a><a href="#top">Planned Giving</a><a href="#top">Bench Project</a><a href="#top">Trips</a><a href="#top">Benefit Events</a><a href="#top">Acquisitions Circle</a>
+                    </div>
+                  
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Corporate Support</a>
+                  
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Business Members</a>
+                  
+                  
+                </div>
+              
+            </div>
+          </div>
+        
+          <div class="pnav-item">
+            <a class="pnav-top" href="#top">Private Events</a>
+            <div class="pnav-dd pnav-dd-r">
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Parrish Events</a>
+                  
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Host Your Event</a>
+                  
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Corporate Events</a>
+                  
+                  
+                </div>
+              
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <a href="#top" style="font-weight:600">Past Events + Galas</a>
+                  
+                  
+                </div>
+              
+            </div>
+          </div>
+        
+      </nav>
+      <button data-r="r90" type="button" data-act="toggleMenu" style="display:none;justify-self:end;align-self:center;padding:11px 18px;background:#111;color:#fff;border:0;font:inherit;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;gap:10px;align-items:center">
         <span>Menu</span>
-        <span style="display:flex;flex-direction:column;gap:4px"><span style="width:16px;height:1.5px;background:#fff"></span><span style="width:16px;height:1.5px;background:#fff"></span></span>
+        <span style="display:flex;flex-direction:column;gap:4px" aria-hidden="true"><span style="width:16px;height:1.5px;background:#fff"></span><span style="width:16px;height:1.5px;background:#fff"></span></span>
       </button>
+    </div>
+    <div data-state="searchOpen" style="display:contents" hidden>
+      <div style="border-top:1px solid rgba(0,0,0,.08);padding:18px clamp(20px,4vw,56px);display:flex;gap:16px;align-items:center;background:#fff">
+        <label for="site-search" style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Search</label>
+        <input id="site-search" type="search" placeholder="Exhibitions, artists, events…" style="flex:1;min-width:0;border:0;border-bottom:2px solid #111;font:inherit;font-size:20px;padding:8px 0;outline:none;background:transparent">
+        <button type="button" data-act="toggleSearch" aria-label="Close search" style="background:none;border:0;font:inherit;font-size:20px;cursor:pointer;color:#111">✕</button>
+      </div>
     </div>
   </header>
 
-  <div id="menu" hidden style="position:fixed;inset:0;z-index:60;background:#111;color:#fff;overflow:auto;padding:28px clamp(20px,4vw,56px) 60px">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <span style="font-weight:800;letter-spacing:.18em;font-size:15px">PARRISH</span>
-      <button type="button" data-menu-toggle style="background:#fff;color:#111;border:0;padding:11px 18px;font:inherit;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer">Close ✕</button>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:48px 40px;margin-top:72px">
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <a href="#top" data-menu-close style="font-size:clamp(26px,2.6vw,38px);font-weight:700;letter-spacing:-.01em;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:14px;margin-bottom:6px">Visit</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Plan Your Visit</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Museum Shop</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Café</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Accessibility</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Digital Guide</a>
+  <!-- MOBILE MENU -->
+  <div data-state="menuOpen" style="display:contents" hidden>
+    <div style="position:fixed;inset:0;z-index:60;background:#111;color:#fff;overflow:auto;padding:28px clamp(20px,4vw,56px) 60px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-weight:800;letter-spacing:.18em;font-size:18px">PARRISH</span>
+        <button type="button" data-act="toggleMenu" style="background:#65CBE1;color:#111;border:0;padding:11px 18px;font:inherit;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer">Close ✕</button>
       </div>
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <a href="#top" data-menu-close style="font-size:clamp(26px,2.6vw,38px);font-weight:700;letter-spacing:-.01em;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:14px;margin-bottom:6px">Art &amp; Artists</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Collection</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Artist Stories</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Artist Timeline</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Artist Places</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Publications</a>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <a href="#top" data-menu-close style="font-size:clamp(26px,2.6vw,38px);font-weight:700;letter-spacing:-.01em;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:14px;margin-bottom:6px">Exhibitions</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">On View</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Upcoming</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Past Exhibitions</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Student Exhibition</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Road Show</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Platform</a>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <a href="#top" data-menu-close style="font-size:clamp(26px,2.6vw,38px);font-weight:700;letter-spacing:-.01em;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:14px;margin-bottom:6px">Programs &amp; Events</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Public Programs</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Online</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Member Events</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Benefit Events</a>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <a href="#top" data-menu-close style="font-size:clamp(26px,2.6vw,38px);font-weight:700;letter-spacing:-.01em;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:14px;margin-bottom:6px">Education</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Children &amp; Family</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Teen Programs</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">ACCESS PARRISH</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Summer Camp</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">School Programs</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Artists in Residence</a>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <a href="#top" data-menu-close style="font-size:clamp(26px,2.6vw,38px);font-weight:700;letter-spacing:-.01em;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:14px;margin-bottom:6px">About</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">News</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">History</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Architecture</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Staff &amp; Trustees</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Annual Reports</a>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <a href="#top" data-menu-close style="font-size:clamp(26px,2.6vw,38px);font-weight:700;letter-spacing:-.01em;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:14px;margin-bottom:6px">Join &amp; Give</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Donate</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Membership</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Business Membership</a>
-        <a href="#top" data-menu-close style="font-size:15px;color:#fff">Corporate Support</a>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <a href="#top" data-menu-close style="font-size:clamp(26px,2.6vw,38px);font-weight:700;letter-spacing:-.01em;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:14px;margin-bottom:6px">Calendar</a>
+      <div data-r="r68" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:48px 40px;margin-top:72px">
+        
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <a href="#top" data-act="toggleMenu" style="font-size:clamp(24px,2.4vw,34px);font-weight:700;letter-spacing:-.01em;border-bottom:2px solid #65CBE1;padding-bottom:14px;margin-bottom:6px">Visit</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Plan Your Visit</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Explore for Free</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Become a Member</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Shop + Dine</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Accessibility</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Free Digital Guide</a>
+            
+          </div>
+        
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <a href="#top" data-act="toggleMenu" style="font-size:clamp(24px,2.4vw,34px);font-weight:700;letter-spacing:-.01em;border-bottom:2px solid #65CBE1;padding-bottom:14px;margin-bottom:6px">Exhibitions</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">On View</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Upcoming Exhibitions</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Past Exhibitions</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">The Meadow</a>
+            
+          </div>
+        
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <a href="#top" data-act="toggleMenu" style="font-size:clamp(24px,2.4vw,34px);font-weight:700;letter-spacing:-.01em;border-bottom:2px solid #65CBE1;padding-bottom:14px;margin-bottom:6px">Programs &amp; Events</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Calendar</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Talks + Tours</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Member Events + Openings</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Art Classes + Workshops</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Music + Film</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Celebrate + Support</a>
+            
+          </div>
+        
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <a href="#top" data-act="toggleMenu" style="font-size:clamp(24px,2.4vw,34px);font-weight:700;letter-spacing:-.01em;border-bottom:2px solid #65CBE1;padding-bottom:14px;margin-bottom:6px">Education</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Children + Families</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Teens</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">School Programs</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Summer Camp</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Student Exhibition</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">ACCESS PARRISH</a>
+            
+          </div>
+        
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <a href="#top" data-act="toggleMenu" style="font-size:clamp(24px,2.4vw,34px);font-weight:700;letter-spacing:-.01em;border-bottom:2px solid #65CBE1;padding-bottom:14px;margin-bottom:6px">About</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Mission + History</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Staff + Trustees</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Architecture + Landscape</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Annual Reports</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">News</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Opportunities</a>
+            
+          </div>
+        
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <a href="#top" data-act="toggleMenu" style="font-size:clamp(24px,2.4vw,34px);font-weight:700;letter-spacing:-.01em;border-bottom:2px solid #65CBE1;padding-bottom:14px;margin-bottom:6px">Art &amp; Artists</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Art</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Artists</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Publications</a>
+            
+          </div>
+        
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <a href="#top" data-act="toggleMenu" style="font-size:clamp(24px,2.4vw,34px);font-weight:700;letter-spacing:-.01em;border-bottom:2px solid #65CBE1;padding-bottom:14px;margin-bottom:6px">Join &amp; Give</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Become a Member</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Resident Pass Program</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Ways to Give</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Corporate Support</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Business Members</a>
+            
+          </div>
+        
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <a href="#top" data-act="toggleMenu" style="font-size:clamp(24px,2.4vw,34px);font-weight:700;letter-spacing:-.01em;border-bottom:2px solid #65CBE1;padding-bottom:14px;margin-bottom:6px">Private Events</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Parrish Events</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Host Your Event</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Corporate Events</a>
+            
+              <a href="#top" data-act="toggleMenu" style="font-size:15px;color:#fff">Past Events + Galas</a>
+            
+          </div>
+        
       </div>
     </div>
   </div>
 
-  <section id="top" style="position:relative;height:190vh">
-    <div style="position:sticky;top:0;height:100vh;overflow:hidden">
-      <div id="heroTitle" style="position: absolute; left: clamp(20px,4vw,56px); top: 108px; display: flex; flex-direction: column; gap: 18px; will-change: transform">
+  <!-- spacer for fixed header -->
+  <div id="spacer" aria-hidden="true" style="height:132px"></div>
+
+  <!-- BLACK BANNER, moved up under the header -->
+  <div style="background:#111;color:#fff;overflow:hidden;padding:16px 0">
+    <div id="marq" style="display:flex;width:max-content;will-change:transform;font-size:clamp(15px,1.5vw,20px);font-weight:600;letter-spacing:.04em;text-transform:uppercase">
+      
+        <span style="display:flex;align-items:center;gap:32px;padding-right:32px;white-space:nowrap"><span>Thursday – Monday · 11 AM – 5 PM</span><span style="width:9px;height:9px;border-radius:50%;background:#65CBE1"></span></span>
+      
+        <span style="display:flex;align-items:center;gap:32px;padding-right:32px;white-space:nowrap"><span>Grounds open daily</span><span style="width:9px;height:9px;border-radius:50%;background:#65CBE1"></span></span>
+      
+        <span style="display:flex;align-items:center;gap:32px;padding-right:32px;white-space:nowrap"><span>Water Mill, New York</span><span style="width:9px;height:9px;border-radius:50%;background:#65CBE1"></span></span>
+      
+        <span style="display:flex;align-items:center;gap:32px;padding-right:32px;white-space:nowrap"><span>Members get in free</span><span style="width:9px;height:9px;border-radius:50%;background:#65CBE1"></span></span>
+      
+        <span style="display:flex;align-items:center;gap:32px;padding-right:32px;white-space:nowrap"><span>Explore for free: Café, Gift Shop &amp; Meadows</span><span style="width:9px;height:9px;border-radius:50%;background:#65CBE1"></span></span>
+      
+        <span style="display:flex;align-items:center;gap:32px;padding-right:32px;white-space:nowrap"><span>Thursday – Monday · 11 AM – 5 PM</span><span style="width:9px;height:9px;border-radius:50%;background:#65CBE1"></span></span>
+      
+        <span style="display:flex;align-items:center;gap:32px;padding-right:32px;white-space:nowrap"><span>Grounds open daily</span><span style="width:9px;height:9px;border-radius:50%;background:#65CBE1"></span></span>
+      
+        <span style="display:flex;align-items:center;gap:32px;padding-right:32px;white-space:nowrap"><span>Water Mill, New York</span><span style="width:9px;height:9px;border-radius:50%;background:#65CBE1"></span></span>
+      
+        <span style="display:flex;align-items:center;gap:32px;padding-right:32px;white-space:nowrap"><span>Members get in free</span><span style="width:9px;height:9px;border-radius:50%;background:#65CBE1"></span></span>
+      
+        <span style="display:flex;align-items:center;gap:32px;padding-right:32px;white-space:nowrap"><span>Explore for free: Café, Gift Shop &amp; Meadows</span><span style="width:9px;height:9px;border-radius:50%;background:#65CBE1"></span></span>
+      
+    </div>
+  </div>
+
+  <!-- HERO, Met-style: full-bleed image, caption block beneath -->
+  <section id="top">
+    <div data-r="r96" style="position:relative;height:min(76vh,780px);overflow:hidden;background:#e9e9e9">
+      <img src="./uploads/038_Parrish_Aug2026_2994_edited_small-1400x934.jpg" alt="Installation view — Until the Moon Comes Over the Mountain" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding:36px clamp(20px,4vw,56px) 0">
+      <div style="display:flex;flex-direction:column;gap:16px;max-width:900px">
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">
-          <span style="background:#111;color:#fff;padding:7px 12px">Now on view</span>
+          <span style="background:#65CBE1;color:#111;padding:7px 12px">Now on view</span>
           <span>Aug 1 – Nov 8, 2026</span>
-          <span style="opacity:.6">With The FLAG Art Foundation</span>
+          <span style="color:#555">With The FLAG Art Foundation</span>
         </div>
-        <h1 style="margin: 0; font-size: clamp(36px,7.2vw,120px); line-height: .92; font-weight: 800; letter-spacing: -.035em; text-transform: uppercase; text-wrap: balance; max-width: 14ch; height: 274px; width: 1172px; flex-grow: 0">UNTIL THE MOON COMES OVER</h1>
+        <h1 style="margin:0;font-size:clamp(36px,5.6vw,88px);line-height:.95;font-weight:800;letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance">Until the Moon Comes Over the Mountain</h1>
       </div>
-      <div id="heroImg" style="position:absolute;inset:0;clip-path:inset(46% 4% 5% 4% round 4px);will-change:clip-path">
-        <div id="heroScale" style="position:absolute;inset:0;transform:scale(1.15);will-change:transform">
-          <img class="slot" src="./uploads/038_Parrish_Aug2026_2994_edited_small-1400x934.jpg" alt="Installation view — Until the Moon Comes Over the Mountain" fetchpriority="high">
-        </div>
-        <div id="heroCap" style="position:absolute;left:clamp(20px,4vw,56px);bottom:32px;display:flex;gap:12px;align-items:center;opacity:0;transition:opacity .4s;pointer-events:none">
-          <a href="#on-view" style="pointer-events:auto;background:#fff;color:#111;padding:14px 20px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Explore the exhibition →</a>
-        </div>
-      </div>
+      <a href="#on-view" style="background:#111;color:#fff;padding:16px 22px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap">Explore the exhibition →</a>
     </div>
   </section>
 
-  <div style="background:#111;color:#fff;overflow:hidden;padding:20px 0;border-top:1px solid #111">
-    <div id="marq" style="display:flex;width:max-content;will-change:transform;font-size:clamp(18px,2vw,28px);font-weight:600;letter-spacing:.02em;text-transform:uppercase">
-      <span style="display:flex;align-items:center;gap:36px;padding-right:36px;white-space:nowrap"><span>Thursday – Monday · 11 AM – 5 PM</span><span style="width:9px;height:9px;background:#fff;transform:rotate(45deg)"></span></span>
-      <span style="display:flex;align-items:center;gap:36px;padding-right:36px;white-space:nowrap"><span>Grounds open daily</span><span style="width:9px;height:9px;background:#fff;transform:rotate(45deg)"></span></span>
-      <span style="display:flex;align-items:center;gap:36px;padding-right:36px;white-space:nowrap"><span>Water Mill, New York</span><span style="width:9px;height:9px;background:#fff;transform:rotate(45deg)"></span></span>
-      <span style="display:flex;align-items:center;gap:36px;padding-right:36px;white-space:nowrap"><span>Members get in free</span><span style="width:9px;height:9px;background:#fff;transform:rotate(45deg)"></span></span>
-      <span style="display:flex;align-items:center;gap:36px;padding-right:36px;white-space:nowrap"><span>Installation in progress through Sept 25</span><span style="width:9px;height:9px;background:#fff;transform:rotate(45deg)"></span></span>
-      <span style="display:flex;align-items:center;gap:36px;padding-right:36px;white-space:nowrap"><span>Thursday – Monday · 11 AM – 5 PM</span><span style="width:9px;height:9px;background:#fff;transform:rotate(45deg)"></span></span>
-      <span style="display:flex;align-items:center;gap:36px;padding-right:36px;white-space:nowrap"><span>Grounds open daily</span><span style="width:9px;height:9px;background:#fff;transform:rotate(45deg)"></span></span>
-      <span style="display:flex;align-items:center;gap:36px;padding-right:36px;white-space:nowrap"><span>Water Mill, New York</span><span style="width:9px;height:9px;background:#fff;transform:rotate(45deg)"></span></span>
-      <span style="display:flex;align-items:center;gap:36px;padding-right:36px;white-space:nowrap"><span>Members get in free</span><span style="width:9px;height:9px;background:#fff;transform:rotate(45deg)"></span></span>
-      <span style="display:flex;align-items:center;gap:36px;padding-right:36px;white-space:nowrap"><span>Installation in progress through Sept 25</span><span style="width:9px;height:9px;background:#fff;transform:rotate(45deg)"></span></span>
+  <!-- VISITOR INFO BLOCK -->
+  <section id="visit" aria-label="Visitor information" style="padding:clamp(56px,6vw,88px) clamp(20px,4vw,56px) 0">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));border-top:2px solid #111">
+      <a class="hv-1" href="#visit" style="display:flex;flex-direction:column;gap:14px;padding:28px 28px 32px 0;border-right:1px solid #d9d9d9">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Admission</span>
+        <span style="font-size:22px;font-weight:700;line-height:1.25">Members get in free</span>
+        <span style="font-size:14px;line-height:1.6;color:#4a4a4a">Book timed tickets online or at the front desk.</span>
+        <span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:auto">Buy tickets →</span>
+      </a>
+      <a class="hv-1" href="#visit" style="display:flex;flex-direction:column;gap:14px;padding:28px;border-right:1px solid #d9d9d9">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Location</span>
+        <span style="font-size:22px;font-weight:700;line-height:1.25">279 Montauk Highway<br>Water Mill, NY 11976</span>
+        <span style="font-size:14px;line-height:1.6;color:#4a4a4a">Free parking on site.</span>
+        <span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:auto">How to get here →</span>
+      </a>
+      <a class="hv-1" href="#visit" style="display:flex;flex-direction:column;gap:14px;padding:28px;border-right:1px solid #d9d9d9">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Opening Times</span>
+        <span style="font-size:22px;font-weight:700;line-height:1.25">Thursday – Monday<br>11 AM – 5 PM</span>
+        <span style="font-size:14px;line-height:1.6;color:#4a4a4a">Closed Tuesday &amp; Wednesday. Grounds open daily.</span>
+        <span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:auto">Plan your visit →</span>
+      </a>
+      <a href="#visit" class="dots hv-2" style="position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px;padding:28px">
+        <span style="background:#65CBE1;color:#111;padding:22px;display:flex;flex-direction:column;gap:10px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Explore for Free</span>
+          <span style="font-size:15px;line-height:1.5;font-weight:600">Creativity Lounge, Gift Shop, Café, The Meadows &amp; Grounds — no ticket needed.</span>
+          <span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Discover →</span>
+        </span>
+      </a>
     </div>
-  </div>
+  </section>
 
-  <section style="padding:clamp(80px,10vw,150px) clamp(20px,4vw,56px) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px;align-items:end">
-    <h2 data-reveal="1" style="margin:0;font-size:clamp(30px,4.2vw,64px);line-height:1;font-weight:700;letter-spacing:-.03em;text-wrap:balance">Art and artists of the East End, since 1898.</h2>
+  <!-- FEATURE STATEMENT -->
+  <section data-r="r73" style="position:relative;padding:clamp(80px,10vw,150px) clamp(20px,4vw,56px) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px;align-items:end">
+    <h2 data-reveal="1" style="margin:0;font-size:clamp(32px,4.6vw,72px);line-height:1;font-weight:800;letter-spacing:-.03em;text-wrap:balance">Art and Artists of the East End <span style="background:linear-gradient(transparent 62%,#65CBE1 62%)">Since 1898.</span></h2>
     <div data-reveal="1" data-delay="120" style="display:flex;flex-direction:column;gap:22px;max-width:520px">
-      <p style="margin:0;font-size:17px;line-height:1.6;color:#444;text-wrap:pretty">Several galleries are temporarily closed for installation through <strong style="color:#111">September 25</strong>. Check what’s on view before you visit.</p>
-      <a href="#on-view" style="font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #111;padding-bottom:6px;align-self:flex-start">See what’s on view →</a>
+      <p data-r="r74" style="margin:0;font-size:17px;line-height:1.6;color:#444;text-wrap:pretty">Several galleries are temporarily closed for installation through <strong style="color:#111">September 25</strong>. Check what’s on view before you visit.</p>
+      <a href="#on-view" style="font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid #65CBE1;padding-bottom:6px;align-self:flex-start">See what’s on view →</a>
     </div>
   </section>
 
-  <section id="on-view" style="position:relative;height:400vh">
-    <div style="position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center">
-      <div id="track" style="display:flex;gap:clamp(20px,3vw,48px);padding:0 clamp(20px,4vw,56px);width:max-content;will-change:transform;align-items:flex-end">
-        <div style="width:clamp(280px,34vw,520px);flex:none;display:flex;flex-direction:column;gap:24px;padding-bottom:12px">
-          <span style="font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase">Exhibitions · 2026</span>
-          <h2 style="margin:0;font-size:clamp(56px,9vw,150px);line-height:.85;font-weight:800;letter-spacing:-.045em;text-transform:uppercase">On<br>View</h2>
-          <p style="margin:0;font-size:16px;line-height:1.6;color:#444;max-width:34ch">Five exhibitions across the galleries and the south meadow. Keep scrolling.</p>
-        </div>
-        <a href="#on-view" class="hv-op1" style="width:clamp(280px,38vw,560px);flex:none;display:flex;flex-direction:column;gap:18px;opacity:1">
-          <div style="position:relative;height:56vh;overflow:hidden;background:#efefef">
-            <img class="slot" src="./uploads/CHA-24-035a-hr-1400x580.jpg" alt="Installation view">
-            <span style="position:absolute;top:14px;left:14px;background:#fff;color:#111;padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;pointer-events:none">Galleries</span>
+  <!-- ON VIEW: carousel with arrow navigation -->
+  <section id="on-view" style="padding:40px 0 clamp(80px,9vw,130px)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:0 clamp(20px,4vw,56px);margin-bottom:40px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase">Exhibitions · 2026</span>
+        <h2 style="margin:0;font-size:clamp(48px,7vw,120px);line-height:.85;font-weight:800;letter-spacing:-.045em;text-transform:uppercase">On View</h2>
+      </div>
+      <div style="display:flex;gap:14px;align-items:center">
+        <a href="#on-view" style="font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #111;padding-bottom:6px;margin-right:12px">All exhibitions →</a>
+        <button type="button" class="arrow" data-act="prev" aria-label="Previous exhibitions">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+        </button>
+        <button type="button" class="arrow" data-act="next" aria-label="Next exhibitions">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div id="track" class="track" style="display:flex;gap:clamp(20px,2.4vw,36px);padding:0 clamp(20px,4vw,56px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 clamp(20px,4vw,56px);align-items:flex-start">
+      
+        <a class="hv-2" data-r="r76" href="#on-view" style="width:clamp(280px,34vw,500px);flex:none;display:flex;flex-direction:column;gap:18px;scroll-snap-align:start">
+          <div data-r="r77" style="position:relative;height:52vh;max-height:560px;overflow:hidden;background:#efefef">
+            <img src="./uploads/CHA-24-035a-hr-1400x580.jpg" alt="Installation view" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+            <span style="position:absolute;top:14px;left:14px;background:#65CBE1;color:#111;padding:6px 10px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;pointer-events:none">Galleries</span>
           </div>
           <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:baseline">
-            <span style="font-size:13px;font-weight:600;color:#767676">01</span>
+            <span style="font-size:13px;font-weight:600;color:#4a4a4a">01</span>
             <span style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Aug 1 – Nov 8, 2026</span>
             <span></span>
-            <h3 style="margin:0;font-size:clamp(20px,1.8vw,28px);line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wrap:balance">Until the Moon Comes Over the Mountain</h3>
+            <h3 style="margin:0;font-size:clamp(20px,1.7vw,26px);line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wrap:balance">Until the Moon Comes Over the Mountain</h3>
           </div>
         </a>
-        <a href="#on-view" class="hv-op1" style="width:clamp(280px,38vw,560px);flex:none;display:flex;flex-direction:column;gap:18px;opacity:1">
-          <div style="position:relative;height:56vh;overflow:hidden;background:#efefef">
-            <img class="slot" src="./uploads/Indiana-Installation-Stills-5-1400x1049.jpg" alt="Sculptures in the meadow">
-            <span style="position:absolute;top:14px;left:14px;background:#fff;color:#111;padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;pointer-events:none">South Meadow</span>
+      
+        <a class="hv-2" data-r="r76" href="#on-view" style="width:clamp(280px,34vw,500px);flex:none;display:flex;flex-direction:column;gap:18px;scroll-snap-align:start">
+          <div data-r="r77" style="position:relative;height:52vh;max-height:560px;overflow:hidden;background:#efefef">
+            <img src="./uploads/Indiana-Installation-Stills-5-1400x1049.jpg" alt="Sculptures in the meadow" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+            <span style="position:absolute;top:14px;left:14px;background:#65CBE1;color:#111;padding:6px 10px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;pointer-events:none">South Meadow</span>
           </div>
           <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:baseline">
-            <span style="font-size:13px;font-weight:600;color:#767676">02</span>
+            <span style="font-size:13px;font-weight:600;color:#4a4a4a">02</span>
             <span style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Jul 13, 2026 – Jan 13, 2027</span>
             <span></span>
-            <h3 style="margin:0;font-size:clamp(20px,1.8vw,28px);line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wrap:balance">Robert Indiana: ONE Through ZERO (The Ten Numbers)</h3>
+            <h3 style="margin:0;font-size:clamp(20px,1.7vw,26px);line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wrap:balance">Robert Indiana: ONE Through ZERO (The Ten Numbers)</h3>
           </div>
         </a>
-        <a href="#on-view" class="hv-op1" style="width:clamp(280px,38vw,560px);flex:none;display:flex;flex-direction:column;gap:18px;opacity:1">
-          <div style="position:relative;height:56vh;overflow:hidden;background:#efefef">
-            <img class="slot" src="./uploads/LEAD-IMAGE_GJM8520-1400x933.jpg" alt="Installation view">
-            <span style="position:absolute;top:14px;left:14px;background:#fff;color:#111;padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;pointer-events:none">Galleries</span>
+      
+        <a class="hv-2" data-r="r76" href="#on-view" style="width:clamp(280px,34vw,500px);flex:none;display:flex;flex-direction:column;gap:18px;scroll-snap-align:start">
+          <div data-r="r77" style="position:relative;height:52vh;max-height:560px;overflow:hidden;background:#efefef">
+            <img src="./uploads/LEAD-IMAGE_GJM8520-1400x933.jpg" alt="Installation view" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+            <span style="position:absolute;top:14px;left:14px;background:#65CBE1;color:#111;padding:6px 10px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;pointer-events:none">Galleries</span>
           </div>
           <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:baseline">
-            <span style="font-size:13px;font-weight:600;color:#767676">03</span>
+            <span style="font-size:13px;font-weight:600;color:#4a4a4a">03</span>
             <span style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Jun 27 – Nov 1, 2026</span>
             <span></span>
-            <h3 style="margin:0;font-size:clamp(20px,1.8vw,28px);line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wrap:balance">Tony Bechara: An Artist of Many Worlds</h3>
+            <h3 style="margin:0;font-size:clamp(20px,1.7vw,26px);line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wrap:balance">Tony Bechara: An Artist of Many Worlds</h3>
           </div>
         </a>
-        <a href="#on-view" class="hv-op1" style="width:clamp(280px,38vw,560px);flex:none;display:flex;flex-direction:column;gap:18px;opacity:1">
-          <div style="position:relative;height:56vh;overflow:hidden;background:#efefef">
-            <img class="slot" src="./uploads/WHIPT184-detail-hi-res-1400x1105.jpg" alt="Reseeding Chaco, 2026">
-            <span style="position:absolute;top:14px;left:14px;background:#fff;color:#111;padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;pointer-events:none">Fresh Paint</span>
+      
+        <a class="hv-2" data-r="r76" href="#on-view" style="width:clamp(280px,34vw,500px);flex:none;display:flex;flex-direction:column;gap:18px;scroll-snap-align:start">
+          <div data-r="r77" style="position:relative;height:52vh;max-height:560px;overflow:hidden;background:#efefef">
+            <img src="./uploads/download.webp" alt="Reseeding Chaco, 2026" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+            <span style="position:absolute;top:14px;left:14px;background:#65CBE1;color:#111;padding:6px 10px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;pointer-events:none">Fresh Paint</span>
           </div>
           <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:baseline">
-            <span style="font-size:13px;font-weight:600;color:#767676">04</span>
+            <span style="font-size:13px;font-weight:600;color:#4a4a4a">04</span>
             <span style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Jun 4 – Sep 28, 2026</span>
             <span></span>
-            <h3 style="margin:0;font-size:clamp(20px,1.8vw,28px);line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wrap:balance">FRESH PAINT: Emmi Whitehorse</h3>
+            <h3 style="margin:0;font-size:clamp(20px,1.7vw,26px);line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wrap:balance">FRESH PAINT: Emmi Whitehorse</h3>
           </div>
         </a>
-        <a href="#on-view" class="hv-op1" style="width:clamp(280px,38vw,560px);flex:none;display:flex;flex-direction:column;gap:18px;opacity:1">
-          <div style="position:relative;height:56vh;overflow:hidden;background:#efefef">
-            <img class="slot" src="./uploads/06.15.26-PARRISH-SONY-15-1400x933.jpg" alt="Rose series installation">
-            <span style="position:absolute;top:14px;left:14px;background:#fff;color:#111;padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;pointer-events:none">South Meadow</span>
+      
+        <a class="hv-2" data-r="r76" href="#on-view" style="width:clamp(280px,34vw,500px);flex:none;display:flex;flex-direction:column;gap:18px;scroll-snap-align:start">
+          <div data-r="r77" style="position:relative;height:52vh;max-height:560px;overflow:hidden;background:#efefef">
+            <img src="./uploads/06.15.26-PARRISH-SONY-15-1400x933.jpg" alt="Rose series installation" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+            <span style="position:absolute;top:14px;left:14px;background:#65CBE1;color:#111;padding:6px 10px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;pointer-events:none">South Meadow</span>
           </div>
           <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:baseline">
-            <span style="font-size:13px;font-weight:600;color:#767676">05</span>
+            <span style="font-size:13px;font-weight:600;color:#4a4a4a">05</span>
             <span style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Apr 1, 2026 – Mar 31, 2028</span>
             <span></span>
-            <h3 style="margin:0;font-size:clamp(20px,1.8vw,28px);line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wrap:balance">Will Ryman: Shanghai 6</h3>
+            <h3 style="margin:0;font-size:clamp(20px,1.7vw,26px);line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wrap:balance">Will Ryman: Shanghai 6</h3>
           </div>
         </a>
-        <div style="width:clamp(240px,24vw,360px);flex:none;height:56vh;margin-bottom:62px;background:#111;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:32px">
-          <span style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Opening Sept 25</span>
-          <div style="display:flex;flex-direction:column;gap:18px">
-            <h3 style="margin:0;font-size:clamp(24px,2.2vw,34px);line-height:1.05;font-weight:700;letter-spacing:-.02em">Abstract Expressionism: The East End, 1940 to Today</h3>
-            <a href="#events" style="font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Upcoming →</a>
-          </div>
+      
+      <div data-r="r78" style="width:clamp(260px,26vw,380px);flex:none;height:52vh;max-height:560px;background:#111;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:32px;scroll-snap-align:start;position:relative;overflow:hidden">
+        <div class="dots-w" aria-hidden="true" style="position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;opacity:.35"></div>
+        <span style="position:relative;align-self:flex-start;background:#65CBE1;color:#111;padding:6px 10px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Upcoming · Opens Feb 27, 2027</span>
+        <div style="position:relative;display:flex;flex-direction:column;gap:18px">
+          <h3 style="margin:0;font-size:clamp(24px,2.2vw,34px);line-height:1.05;font-weight:700;letter-spacing:-.02em">Extra Dimension</h3>
+          <a href="#upcoming" style="font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#65CBE1">Upcoming exhibitions →</a>
         </div>
       </div>
-      <div style="position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:28px;height:2px;background:#e4e4e4">
-        <div id="bar" style="height:100%;background:#111;transform-origin:left;transform:scaleX(0)"></div>
-      </div>
+      <div aria-hidden="true" style="flex:none;width:1px"></div>
+    </div>
+    <div style="margin:36px clamp(20px,4vw,56px) 0;height:3px;background:#e4e4e4">
+      <div id="bar" style="height:100%;background:#65CBE1;transform-origin:left;transform:scaleX(.2)"></div>
     </div>
   </section>
 
-  <section id="events" style="padding:clamp(80px,10vw,150px) clamp(20px,4vw,56px);background:#f3f3f3">
+  <!-- UPCOMING EXHIBITIONS: landing boxes -->
+  <section id="upcoming" data-r="r73" style="padding:0 clamp(20px,4vw,56px) clamp(80px,9vw,130px)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:32px;padding-top:40px;border-top:2px solid #111">
+      <h2 style="margin:0;font-size:clamp(34px,4.4vw,64px);line-height:.9;font-weight:800;letter-spacing:-.04em;text-transform:uppercase">Upcoming<br>Exhibitions</h2>
+      <a href="#upcoming" style="font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid #65CBE1;padding-bottom:6px">All upcoming exhibitions →</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px">
+      <a class="hv-3" href="#upcoming" style="position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:300px;padding:28px;background:#111;color:#fff;">
+        <span style="position:relative;align-self:flex-start;background:#65CBE1;color:#111;padding:6px 10px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Feb 27 – Jun 13, 2027</span>
+        <span style="position:relative;display:flex;flex-direction:column;gap:10px"><span style="font-size:clamp(22px,2vw,30px);font-weight:700;line-height:1.1;letter-spacing:-.015em">Extra Dimension</span><span style="font-size:13px;line-height:1.5;opacity:.85">Teresa Baker, Senga Nengudi, Louise Nevelson, Virginia Overton, Sturtevant</span><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Learn more →</span></span>
+      </a>
+      <a class="hv-3" href="#upcoming" style="position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:300px;padding:28px;background:#65CBE1;color:#111;">
+        <span style="position:relative;align-self:flex-start;background:#111;color:#fff;padding:6px 10px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Apr 3 – Sep 6, 2027</span>
+        <span style="position:relative;display:flex;flex-direction:column;gap:10px"><span style="font-size:clamp(22px,2vw,30px);font-weight:700;line-height:1.1;letter-spacing:-.015em">Joan Semmel: My Own Muse</span><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Learn more →</span></span>
+      </a>
+      <a class="hv-3" href="#upcoming" style="position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:300px;padding:28px;background:#fff;color:#111;border:1.5px solid #111;"><span class="dots" aria-hidden="true" style="position:absolute;right:-36px;bottom:-36px;width:150px;height:150px;border-radius:50%"></span>
+        <span style="position:relative;align-self:flex-start;background:#65CBE1;color:#111;padding:6px 10px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">May 8 – Sep 26, 2027</span>
+        <span style="position:relative;display:flex;flex-direction:column;gap:10px"><span style="font-size:clamp(22px,2vw,30px);font-weight:700;line-height:1.1;letter-spacing:-.015em">Pat Steir: Color Wheel and Waterfalls</span><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Learn more →</span></span>
+      </a>
+      <a class="hv-3" href="#upcoming" style="position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:300px;padding:28px;background:#fff;color:#111;border:1.5px solid #111;">
+        <span style="position:relative;align-self:flex-start;background:#65CBE1;color:#111;padding:6px 10px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Sep 18, 2027 – Apr 9, 2028</span>
+        <span style="position:relative;display:flex;flex-direction:column;gap:10px"><span style="font-size:clamp(22px,2vw,30px);font-weight:700;line-height:1.1;letter-spacing:-.015em">Kahlo-O’Keeffe in Parallel</span><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Learn more →</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- UPCOMING EVENTS with thumbnails -->
+  <section data-r="r73" id="events" style="padding:clamp(80px,10vw,150px) clamp(20px,4vw,56px);background:#f3f3f3">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px">
       <h2 data-reveal="1" style="margin:0;font-size:clamp(40px,6vw,96px);line-height:.9;font-weight:800;letter-spacing:-.04em;text-transform:uppercase">Upcoming<br>Events</h2>
       <a data-reveal="1" href="#events" style="font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #111;padding-bottom:6px">Full calendar →</a>
     </div>
     <div style="border-top:1px solid #111">
-      <a href="#events" data-reveal="1" class="hv-ev" style="display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px 16px;border-bottom:1px solid #111;transition:background .3s,color .3s,padding .3s">
-        <span style="display:flex;flex-direction:column;line-height:1"><span style="font-size:clamp(34px,3.6vw,56px);font-weight:800;letter-spacing:-.04em">25</span><span style="font-size:11px;font-weight:700;letter-spacing:.2em;margin-top:6px">SEP</span></span>
-        <span style="display:flex;flex-direction:column;gap:8px;min-width:0"><span style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.65">Member Opening</span><span style="font-size:clamp(18px,2vw,28px);font-weight:600;letter-spacing:-.01em;line-height:1.2">Abstract Expressionism: The East End, 1940 to Today</span></span>
-        <span style="font-size:14px;font-weight:600;white-space:nowrap">5:30 PM →</span>
-      </a>
-      <a href="#events" data-reveal="1" class="hv-ev" style="display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px 16px;border-bottom:1px solid #111;transition:background .3s,color .3s,padding .3s">
-        <span style="display:flex;flex-direction:column;line-height:1"><span style="font-size:clamp(34px,3.6vw,56px);font-weight:800;letter-spacing:-.04em">27</span><span style="font-size:11px;font-weight:700;letter-spacing:.2em;margin-top:6px">SEP</span></span>
-        <span style="display:flex;flex-direction:column;gap:8px;min-width:0"><span style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.65">Family</span><span style="font-size:clamp(18px,2vw,28px);font-weight:600;letter-spacing:-.01em;line-height:1.2">Imagination Play Project Pop-Up</span></span>
-        <span style="font-size:14px;font-weight:600;white-space:nowrap">11 AM →</span>
-      </a>
-      <a href="#events" data-reveal="1" class="hv-ev" style="display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px 16px;border-bottom:1px solid #111;transition:background .3s,color .3s,padding .3s">
-        <span style="display:flex;flex-direction:column;line-height:1"><span style="font-size:clamp(34px,3.6vw,56px);font-weight:800;letter-spacing:-.04em">03</span><span style="font-size:11px;font-weight:700;letter-spacing:.2em;margin-top:6px">OCT</span></span>
-        <span style="display:flex;flex-direction:column;gap:8px;min-width:0"><span style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.65">Tour</span><span style="font-size:clamp(18px,2vw,28px);font-weight:600;letter-spacing:-.01em;line-height:1.2">Docent-Led Tour</span></span>
-        <span style="font-size:14px;font-weight:600;white-space:nowrap">2 PM →</span>
-      </a>
-      <a href="#events" data-reveal="1" class="hv-ev" style="display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px 16px;border-bottom:1px solid #111;transition:background .3s,color .3s,padding .3s">
-        <span style="display:flex;flex-direction:column;line-height:1"><span style="font-size:clamp(34px,3.6vw,56px);font-weight:800;letter-spacing:-.04em">16</span><span style="font-size:11px;font-weight:700;letter-spacing:.2em;margin-top:6px">OCT</span></span>
-        <span style="display:flex;flex-direction:column;gap:8px;min-width:0"><span style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.65">Curator-Led Tour</span><span style="font-size:clamp(18px,2vw,28px);font-weight:600;letter-spacing:-.01em;line-height:1.2">Tony Bechara: An Artist of Many Worlds</span></span>
-        <span style="font-size:14px;font-weight:600;white-space:nowrap">3 PM →</span>
-      </a>
+      
+        <a data-r="r79" class="ev-row" href="#events" data-reveal="1" style="display:grid;grid-template-columns:minmax(80px,120px) 168px minmax(0,1fr) auto;gap:28px;align-items:center;padding:22px 16px;border-bottom:1px solid #111;transition:background .3s,color .3s">
+          <span style="display:flex;flex-direction:column;line-height:1"><span style="font-size:clamp(34px,3.6vw,56px);font-weight:800;letter-spacing:-.04em">25</span><span style="font-size:11px;font-weight:700;letter-spacing:.2em;margin-top:6px">SEP</span></span>
+          <span data-r="r97" style="position:relative;width:168px;height:112px;overflow:hidden;background:#ddd;flex:none"><img src="./images/abstract-expressionism-480.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></span>
+          <span style="display:flex;flex-direction:column;gap:8px;min-width:0"><span style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Member Opening</span><span style="font-size:clamp(18px,2vw,28px);font-weight:600;letter-spacing:-.01em;line-height:1.2">Abstract Expressionism: The East End, 1940 to Today</span></span>
+          <span data-r="r80" style="font-size:14px;font-weight:600;white-space:nowrap">5:30 PM →</span>
+        </a>
+      
+        <a data-r="r79" class="ev-row" href="#events" data-reveal="1" style="display:grid;grid-template-columns:minmax(80px,120px) 168px minmax(0,1fr) auto;gap:28px;align-items:center;padding:22px 16px;border-bottom:1px solid #111;transition:background .3s,color .3s">
+          <span style="display:flex;flex-direction:column;line-height:1"><span style="font-size:clamp(34px,3.6vw,56px);font-weight:800;letter-spacing:-.04em">27</span><span style="font-size:11px;font-weight:700;letter-spacing:.2em;margin-top:6px">SEP</span></span>
+          <span data-r="r97" style="position:relative;width:168px;height:112px;overflow:hidden;background:#ddd;flex:none"><img src="./images/flower-nest-480.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></span>
+          <span style="display:flex;flex-direction:column;gap:8px;min-width:0"><span style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Family</span><span style="font-size:clamp(18px,2vw,28px);font-weight:600;letter-spacing:-.01em;line-height:1.2">Imagination Play Project Pop-Up</span></span>
+          <span data-r="r80" style="font-size:14px;font-weight:600;white-space:nowrap">11 AM →</span>
+        </a>
+      
+        <a data-r="r79" class="ev-row" href="#events" data-reveal="1" style="display:grid;grid-template-columns:minmax(80px,120px) 168px minmax(0,1fr) auto;gap:28px;align-items:center;padding:22px 16px;border-bottom:1px solid #111;transition:background .3s,color .3s">
+          <span style="display:flex;flex-direction:column;line-height:1"><span style="font-size:clamp(34px,3.6vw,56px);font-weight:800;letter-spacing:-.04em">03</span><span style="font-size:11px;font-weight:700;letter-spacing:.2em;margin-top:6px">OCT</span></span>
+          <span data-r="r97" style="position:relative;width:168px;height:112px;overflow:hidden;background:#ddd;flex:none"><img src="./images/gallery-interior-480.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></span>
+          <span style="display:flex;flex-direction:column;gap:8px;min-width:0"><span style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Tour</span><span style="font-size:clamp(18px,2vw,28px);font-weight:600;letter-spacing:-.01em;line-height:1.2">Docent-Led Tour</span></span>
+          <span data-r="r80" style="font-size:14px;font-weight:600;white-space:nowrap">2 PM →</span>
+        </a>
+      
+        <a data-r="r79" class="ev-row" href="#events" data-reveal="1" style="display:grid;grid-template-columns:minmax(80px,120px) 168px minmax(0,1fr) auto;gap:28px;align-items:center;padding:22px 16px;border-bottom:1px solid #111;transition:background .3s,color .3s">
+          <span style="display:flex;flex-direction:column;line-height:1"><span style="font-size:clamp(34px,3.6vw,56px);font-weight:800;letter-spacing:-.04em">16</span><span style="font-size:11px;font-weight:700;letter-spacing:.2em;margin-top:6px">OCT</span></span>
+          <span data-r="r97" style="position:relative;width:168px;height:112px;overflow:hidden;background:#ddd;flex:none"><img src="./uploads/LEAD-IMAGE_GJM8520-1400x933.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></span>
+          <span style="display:flex;flex-direction:column;gap:8px;min-width:0"><span style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Curator-Led Tour</span><span style="font-size:clamp(18px,2vw,28px);font-weight:600;letter-spacing:-.01em;line-height:1.2">Tony Bechara: An Artist of Many Worlds</span></span>
+          <span data-r="r80" style="font-size:14px;font-weight:600;white-space:nowrap">3 PM →</span>
+        </a>
+      
     </div>
   </section>
 
-  <section id="collection" style="background:#111;color:#fff;padding:clamp(80px,10vw,150px) clamp(20px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(40px,6vw,96px);align-items:center">
+  <!-- COLLECTION -->
+  <section data-r="r73" id="collection" style="background:#111;color:#fff;padding:clamp(80px,10vw,150px) clamp(20px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(40px,6vw,96px);align-items:center">
     <figure data-reveal="1" style="margin:0;display:flex;flex-direction:column;gap:14px">
       <div style="aspect-ratio:4/3;position:relative;overflow:hidden">
-        <img class="slot" src="./uploads/Chase-Bayberry-Bush-800x571.jpg" alt="William Merritt Chase, The Big Bayberry Bush, ca. 1895" loading="lazy">
+        <img src="./uploads/Chase-Bayberry-Bush-800x571.jpg" alt="William Merritt Chase, The Big Bayberry Bush, ca. 1895" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
       </div>
-      <figcaption style="font-size:12px;line-height:1.6;color:#bdbdbd">William Merritt Chase, <em>The Big Bayberry Bush (The Bayberry Bush)</em>, ca. 1895. Oil on canvas. Littlejohn Collection.</figcaption>
+      <figcaption style="font-size:12px;line-height:1.6;color:#d0d0d0">William Merritt Chase, <em>The Big Bayberry Bush (The Bayberry Bush)</em>, ca. 1895. Oil on canvas. Littlejohn Collection.</figcaption>
     </figure>
     <div style="display:flex;flex-direction:column;gap:28px">
-      <span data-reveal="1" style="font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase">Permanent Collection</span>
+      <span data-reveal="1" style="font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#65CBE1">Art &amp; Artists</span>
       <div data-reveal="1" style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap">
         <span id="count" style="font-size:clamp(72px,11vw,180px);font-weight:800;line-height:.85;letter-spacing:-.05em">0</span>
         <span style="font-size:16px;font-weight:500;max-width:14ch;line-height:1.3">paintings, sculptures &amp; works on paper</span>
       </div>
-      <p data-reveal="1" style="margin:0;font-size:17px;line-height:1.6;color:#d6d6d6;max-width:48ch;text-wrap:pretty">The collection may not be on view during your visit — explore it online through Artist Stories, timelines, and places.</p>
+      <p data-reveal="1" style="margin:0;font-size:17px;line-height:1.6;color:#d6d6d6;max-width:48ch;text-wrap:pretty">The collection may not be on view during your visit — explore it online, and find the places East End artists lived and worked.</p>
       <div data-reveal="1" style="display:flex;gap:12px;flex-wrap:wrap">
-        <a href="#collection" class="hv-op85" style="background:#fff;color:#111;padding:15px 22px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Artist Stories</a>
-        <a href="#collection" class="hv-light" style="border:1px solid #fff;padding:15px 22px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Browse Collection</a>
+        <a class="hv-4" href="#collection" style="background:#65CBE1;color:#111;padding:15px 22px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Permanent Collection</a>
+        <a class="hv-5" href="#collection" style="border:1px solid #fff;padding:15px 22px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Map of Artist Places</a>
       </div>
     </div>
   </section>
 
-  <section style="padding:clamp(80px,10vw,150px) clamp(20px,4vw,56px)">
-    <h2 data-reveal="1" style="margin:0 0 48px;font-size:clamp(40px,6vw,96px);line-height:.9;font-weight:800;letter-spacing:-.04em;text-transform:uppercase">Parrish Online</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));border-top:1px solid #111;border-left:1px solid #111">
-      <a href="#top" data-reveal="1" class="hv-dark" style="display:flex;flex-direction:column;justify-content:space-between;gap:60px;min-height:300px;padding:32px;border-right:1px solid #111;border-bottom:1px solid #111;transition:background .35s,color .35s">
-        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase"><span>Instagram</span><span>01</span></div>
-        <div style="display:flex;flex-direction:column;gap:18px">
-          <p style="margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;font-weight:600;letter-spacing:-.01em;text-wrap:pretty">New, unique insights into the art and artists in our collection.</p>
-          <span style="font-size:22px">→</span>
+  <!-- STAY CONNECTED (replaces Parrish Online), Parrish Blue band -->
+  <section data-r="r73" aria-labelledby="stay-h" style="position:relative;overflow:hidden;background:#65CBE1;color:#111;padding:clamp(72px,8vw,120px) clamp(20px,4vw,56px)">
+    <div class="dots" aria-hidden="true" style="position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;opacity:.9"></div>
+    <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(36px,5vw,80px);align-items:end">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <h2 id="stay-h" style="margin:0;font-size:clamp(44px,6.4vw,104px);line-height:.88;font-weight:800;letter-spacing:-.04em;text-transform:uppercase">Stay<br>Connected</h2>
+        <p style="margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.4;font-weight:600;max-width:30ch">Receive the Latest News about Exhibitions, Programs, and Events</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div data-state="joined" style="display:contents" hidden>
+          <p style="margin:0;font-size:22px;font-weight:700">Thank you — you’re on the list.</p>
         </div>
-      </a>
-      <a href="#top" data-reveal="1" class="hv-dark" style="display:flex;flex-direction:column;justify-content:space-between;gap:60px;min-height:300px;padding:32px;border-right:1px solid #111;border-bottom:1px solid #111;transition:background .35s,color .35s">
-        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase"><span>Education</span><span>02</span></div>
-        <div style="display:flex;flex-direction:column;gap:18px">
-          <p style="margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;font-weight:600;letter-spacing:-.01em;text-wrap:pretty">Make art now: live and recorded classes and home art studios for adults and children.</p>
-          <span style="font-size:22px">→</span>
+        <div data-state="notJoined" style="display:contents">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <label for="nl-email" style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Email address</label>
+            <div style="display:flex;flex-wrap:wrap;gap:0;border:2px solid #111;background:#fff">
+              <input id="nl-email" type="email" placeholder="you@example.com" style="flex:1 1 220px;min-width:0;background:transparent;border:0;color:#111;font:inherit;font-size:17px;padding:16px 18px;outline:none">
+              <button type="button" data-act="join" style="background:#111;color:#fff;border:0;font:inherit;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:16px 24px;cursor:pointer">Sign up</button>
+            </div>
+          </div>
         </div>
-      </a>
-      <a href="#top" data-reveal="1" class="hv-dark" style="display:flex;flex-direction:column;justify-content:space-between;gap:60px;min-height:300px;padding:32px;border-right:1px solid #111;border-bottom:1px solid #111;transition:background .35s,color .35s">
-        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase"><span>Programs</span><span>03</span></div>
-        <div style="display:flex;flex-direction:column;gap:18px">
-          <p style="margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;font-weight:600;letter-spacing:-.01em;text-wrap:pretty">Inspiring talks, tours, and more featuring artists and curators.</p>
-          <span style="font-size:22px">→</span>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Follow the Parrish</span>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a class="soc" href="#top" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></a>
+            <a class="soc" href="#top" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"></path></svg></a>
+            <a class="soc" href="#top" aria-label="Vimeo"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 7.4c-.1 1.9-1.4 4.5-4 7.9-2.7 3.5-4.9 5.2-6.8 5.2-1.1 0-2.1-1-2.9-3.1L6.7 11.8C6.1 9.7 5.5 8.7 4.8 8.7c-.1 0-.6.3-1.4.9L2.5 8.4l2.6-2.3c1.2-1 2-1.6 2.6-1.6 1.4-.1 2.3.8 2.6 2.9.4 2.3.6 3.7.7 4.2.4 1.9.9 2.8 1.4 2.8.4 0 1-.6 1.8-1.9.8-1.3 1.3-2.2 1.3-2.9.1-1.1-.3-1.6-1.3-1.6-.5 0-.9.1-1.4.3.9-3 2.7-4.5 5.3-4.4 1.9.1 2.8 1.3 2.8 3.5z"></path></svg></a>
+            <a class="soc" href="#top" aria-label="LinkedIn"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"></path></svg></a>
+            <a class="soc" href="#top" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a3 3 0 00-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 002 8.2 31 31 0 001.6 12 31 31 0 002 15.8a3 3 0 002.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 002.1-2.1c.4-1.2.4-3.8.4-3.8s0-2.6-.4-3.8zM10 15V9l5.2 3z"></path></svg></a>
+          </div>
         </div>
-      </a>
+      </div>
     </div>
   </section>
 
-  <footer id="visit" style="background:#111;color:#fff;padding:clamp(80px,9vw,130px) clamp(20px,4vw,56px) 28px;overflow:hidden">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:48px">
+  <!-- FOOTER -->
+  <footer data-r="r82" style="background:#111;color:#fff;padding:clamp(80px,9vw,130px) clamp(20px,4vw,56px) 28px;overflow:hidden">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:48px">
       <div data-reveal="1" style="display:flex;flex-direction:column;gap:14px">
-        <span style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#bdbdbd">Museum Hours</span>
+        <span style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#65CBE1">Museum Hours</span>
         <p style="margin:0;font-size:20px;line-height:1.4;font-weight:600">Thursday – Monday<br>11 AM – 5 PM</p>
         <p style="margin:0;font-size:14px;line-height:1.6;color:#d6d6d6">Closed Tuesday &amp; Wednesday.<br>Grounds open daily, 11 AM – 5 PM.</p>
       </div>
       <div data-reveal="1" data-delay="80" style="display:flex;flex-direction:column;gap:14px">
-        <span style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#bdbdbd">Find Us</span>
+        <span style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#65CBE1">Find Us</span>
         <p style="margin:0;font-size:20px;line-height:1.4;font-weight:600">279 Montauk Highway<br>Water Mill, NY 11976</p>
-        <p style="margin:0;font-size:14px;line-height:1.6;color:#d6d6d6">631-283-2118</p>
+        <a href="tel:+16312832118" style="font-size:14px;line-height:1.6;color:#d6d6d6">631-283-2118</a>
       </div>
       <div data-reveal="1" data-delay="160" style="display:flex;flex-direction:column;gap:14px">
-        <span style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#bdbdbd">Quick Links</span>
+        <span style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#65CBE1">Explore</span>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px">
-          <a href="#top">Visit</a><a href="#top">About</a><a href="#top">Opportunities</a><a href="#top">Membership</a><a href="#top">Shop</a><a href="#top">Press</a><a href="#top">Contact</a><a href="#top">Donate</a>
+          <a href="#top">Plan Your Visit</a><a href="#top">Membership</a><a href="#top">Shop + Dine</a><a href="#top">Accessibility</a><a href="#top">Calendar</a><a href="#top">Private Events</a><a href="#top">Press</a><a href="#top">Contact</a>
         </div>
+        <a href="#top" style="align-self:flex-start;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-bottom:2px solid #65CBE1;padding-bottom:4px">Opportunities →</a>
       </div>
       <div data-reveal="1" data-delay="240" style="display:flex;flex-direction:column;gap:14px">
-        <span style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#bdbdbd">Mailing List</span>
-        <p id="joined" hidden style="margin:0;font-size:18px;font-weight:600">Thank you — you’re on the list.</p>
-        <form id="join" style="display:flex;border-bottom:1px solid #fff">
-          <input type="email" required="" placeholder="Email address" aria-label="Email address" style="flex:1;min-width:0;background:transparent;border:0;color:#fff;font:inherit;font-size:16px;padding:12px 0;outline:none">
-          <button type="submit" style="background:transparent;border:0;color:#fff;font:inherit;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer">Sign up →</button>
-        </form>
-        <div style="display:flex;gap:18px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-top:8px;flex-wrap:wrap">
-          <a href="#top">Instagram</a><a href="#top">Vimeo</a><a href="#top">LinkedIn</a><a href="#top">Facebook</a>
+        <span style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#65CBE1">Sign Up for Our Newsletter</span>
+        <div data-state="footJoined" style="display:contents" hidden>
+          <p style="margin:0;font-size:18px;font-weight:600">Thank you — you’re on the list.</p>
+        </div>
+        <div data-state="footNotJoined" style="display:contents">
+          <div style="display:flex;border-bottom:1px solid #fff">
+            <label for="ft-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+            <input id="ft-email" type="email" placeholder="Email address" style="flex:1;min-width:0;background:transparent;border:0;color:#fff;font:inherit;font-size:16px;padding:12px 0;outline:none">
+            <button type="button" data-act="footJoin" style="background:transparent;border:0;color:#fff;font:inherit;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer">Sign up →</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+          <a class="soc-f" href="#top" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg></a>
+          <a class="soc-f" href="#top" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"></path></svg></a>
+          <a class="soc-f" href="#top" aria-label="Vimeo"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 7.4c-.1 1.9-1.4 4.5-4 7.9-2.7 3.5-4.9 5.2-6.8 5.2-1.1 0-2.1-1-2.9-3.1L6.7 11.8C6.1 9.7 5.5 8.7 4.8 8.7c-.1 0-.6.3-1.4.9L2.5 8.4l2.6-2.3c1.2-1 2-1.6 2.6-1.6 1.4-.1 2.3.8 2.6 2.9.4 2.3.6 3.7.7 4.2.4 1.9.9 2.8 1.4 2.8.4 0 1-.6 1.8-1.9.8-1.3 1.3-2.2 1.3-2.9.1-1.1-.3-1.6-1.3-1.6-.5 0-.9.1-1.4.3.9-3 2.7-4.5 5.3-4.4 1.9.1 2.8 1.3 2.8 3.5z"></path></svg></a>
+          <a class="soc-f" href="#top" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"></path></svg></a>
+          <a class="soc-f" href="#top" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a3 3 0 00-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 002 8.2 31 31 0 001.6 12 31 31 0 002 15.8a3 3 0 002.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 002.1-2.1c.4-1.2.4-3.8.4-3.8s0-2.6-.4-3.8zM10 15V9l5.2 3z"></path></svg></a>
         </div>
       </div>
     </div>
-    <div style="margin-top:clamp(60px,8vw,120px);font-size:clamp(64px,18.5vw,340px);font-weight:800;letter-spacing:-.06em;line-height:.8;white-space:nowrap">PARRISH</div>
-    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;font-size:12px;color:#bdbdbd">
+    <div style="position:relative;margin-top:clamp(60px,8vw,120px)">
+      <div class="dots-w" aria-hidden="true" style="position:absolute;right:0;bottom:12%;width:clamp(90px,14vw,220px);height:clamp(90px,14vw,220px);border-radius:50%;opacity:.25"></div>
+      <div style="position:relative;font-size:clamp(64px,18.5vw,340px);font-weight:800;letter-spacing:-.06em;line-height:.8;white-space:nowrap">PARRISH</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;font-size:12px;color:#d0d0d0">
       <span>© 2026 Parrish Art Museum</span>
-      <span>Privacy Policy · Press · Contact</span>
+      <span>Privacy Policy · Press · Contact · Opportunities</span>
     </div>
   </footer>
 </div>
-<!-- ===================== Mobile concept (Parrish Redesign - Mobile) ===================== -->
-<div id="mroot" class="v-mob" style="font-family:'Montserrat','Helvetica Neue',Helvetica,Arial,sans-serif;background:#fff;color:#111;overflow-x:clip">
-
-<header id="m-hdr" style="position:fixed;top:0;left:0;right:0;z-index:50;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 20px;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.08);transition:transform .45s cubic-bezier(.2,.7,.2,1)">
-  <a href="#m-top" style="display:flex;flex-direction:column;line-height:1;font-weight:800;letter-spacing:.18em;font-size:14px"><span>PARRISH</span><span style="font-weight:400;font-size:9px;letter-spacing:.32em;margin-top:4px">ART MUSEUM</span></a>
-  <div style="display:flex;align-items:center;gap:6px">
-    <a href="#m-visit" style="height:40px;padding:0 12px;display:flex;align-items:center;border:1px solid #111;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Tickets</a>
-    <button type="button" data-m-menu aria-label="Menu" style="width:44px;height:40px;background:#111;color:#fff;border:0;display:grid;place-items:center;cursor:pointer"><span style="display:flex;flex-direction:column;gap:5px"><span style="width:18px;height:1.5px;background:#fff"></span><span style="width:18px;height:1.5px;background:#fff"></span></span></button>
-  </div>
-</header>
-
-<div id="m-menu" hidden style="position:fixed;inset:0;z-index:60;background:#111;color:#fff;overflow:auto;display:flex;flex-direction:column">
-  <div style="height:60px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 8px 0 20px;border-bottom:1px solid rgba(255,255,255,.2)">
-    <span style="font-weight:800;letter-spacing:.18em;font-size:14px">PARRISH</span>
-    <button type="button" data-m-menu style="height:40px;padding:0 14px;background:#fff;color:#111;border:0;font:inherit;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer">Close ✕</button>
-  </div>
-  <div style="padding:8px 20px 40px">
-    <details style="border-bottom:1px solid rgba(255,255,255,.2)">
-      <summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:24px;font-weight:700;letter-spacing:-.01em">Visit<span style="font-size:20px;font-weight:400">+</span></summary>
-      <div style="display:flex;flex-direction:column;padding:0 0 18px"><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Plan Your Visit</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Museum Shop</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Café</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Accessibility</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Digital Guide</a></div>
-    </details>
-    <details style="border-bottom:1px solid rgba(255,255,255,.2)">
-      <summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:24px;font-weight:700;letter-spacing:-.01em">Art &amp; Artists<span style="font-size:20px;font-weight:400">+</span></summary>
-      <div style="display:flex;flex-direction:column;padding:0 0 18px"><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Collection</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Artist Stories</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Artist Timeline</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Artist Places</a></div>
-    </details>
-    <details style="border-bottom:1px solid rgba(255,255,255,.2)">
-      <summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:24px;font-weight:700;letter-spacing:-.01em">Exhibitions<span style="font-size:20px;font-weight:400">+</span></summary>
-      <div style="display:flex;flex-direction:column;padding:0 0 18px"><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">On View</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Upcoming</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Past Exhibitions</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Road Show</a></div>
-    </details>
-    <details style="border-bottom:1px solid rgba(255,255,255,.2)">
-      <summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:24px;font-weight:700;letter-spacing:-.01em">Programs &amp; Events<span style="font-size:20px;font-weight:400">+</span></summary>
-      <div style="display:flex;flex-direction:column;padding:0 0 18px"><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Public Programs</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Online</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Member Events</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Benefit Events</a></div>
-    </details>
-    <details style="border-bottom:1px solid rgba(255,255,255,.2)">
-      <summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:24px;font-weight:700;letter-spacing:-.01em">Education<span style="font-size:20px;font-weight:400">+</span></summary>
-      <div style="display:flex;flex-direction:column;padding:0 0 18px"><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Children &amp; Family</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Teen Programs</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Summer Camp</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">School Programs</a></div>
-    </details>
-    <details style="border-bottom:1px solid rgba(255,255,255,.2)">
-      <summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:24px;font-weight:700;letter-spacing:-.01em">About<span style="font-size:20px;font-weight:400">+</span></summary>
-      <div style="display:flex;flex-direction:column;padding:0 0 18px"><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">News</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">History</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Architecture</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Staff &amp; Trustees</a></div>
-    </details>
-    <details style="border-bottom:1px solid rgba(255,255,255,.2)">
-      <summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:24px;font-weight:700;letter-spacing:-.01em">Join &amp; Give<span style="font-size:20px;font-weight:400">+</span></summary>
-      <div style="display:flex;flex-direction:column;padding:0 0 18px"><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Donate</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Membership</a><a href="#m-top" data-m-menu style="padding:10px 0;font-size:15px;color:#d6d6d6">Business Membership</a></div>
-    </details>
-  </div>
-</div>
-
-<section id="m-top" style="position:relative;height:160svh">
-  <div style="position:sticky;top:0;height:100svh;overflow:hidden">
-    <div id="m-heroTitle" style="position:absolute;left:20px;right:20px;top:88px;display:flex;flex-direction:column;gap:14px;will-change:transform">
-      <div style="display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">
-        <span style="background:#111;color:#fff;padding:6px 10px">Now on view</span><span>Aug 1 – Nov 8</span>
-      </div>
-      <h1 style="margin:0;font-size:clamp(40px,12.5vw,60px);line-height:.92;font-weight:800;letter-spacing:-.035em;text-transform:uppercase">Until the moon comes over</h1>
-    </div>
-    <div id="m-heroImg" style="position:absolute;inset:0;clip-path:inset(52% 5% 6% 5%);will-change:clip-path">
-      <img id="m-heroScale" src="./uploads/038_Parrish_Aug2026_2994_edited_small-1400x934.jpg" alt="Installation view — Until the Moon Comes Over the Mountain" style="position:absolute;inset:0;height:100%;object-fit:cover;transform:scale(1.15);will-change:transform"/>
-      <div id="m-heroCap" style="position:absolute;left:20px;right:20px;bottom:28px;opacity:0;transition:opacity .4s;pointer-events:none">
-        <a href="#m-on-view" style="pointer-events:auto;height:52px;display:flex;align-items:center;justify-content:center;background:#fff;color:#111;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Explore the exhibition →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div style="background:#111;color:#fff;overflow:hidden;padding:16px 0">
-  <div id="m-marq" style="display:flex;width:max-content;will-change:transform;font-size:16px;font-weight:600;letter-spacing:.02em;text-transform:uppercase">
-    <span style="display:flex;align-items:center;gap:24px;padding-right:24px;white-space:nowrap"><span>Thursday – Monday · 11 AM – 5 PM</span><span style="width:7px;height:7px;background:#fff;transform:rotate(45deg)"></span></span>
-    <span style="display:flex;align-items:center;gap:24px;padding-right:24px;white-space:nowrap"><span>Grounds open daily</span><span style="width:7px;height:7px;background:#fff;transform:rotate(45deg)"></span></span>
-    <span style="display:flex;align-items:center;gap:24px;padding-right:24px;white-space:nowrap"><span>Water Mill, New York</span><span style="width:7px;height:7px;background:#fff;transform:rotate(45deg)"></span></span>
-    <span style="display:flex;align-items:center;gap:24px;padding-right:24px;white-space:nowrap"><span>Members get in free</span><span style="width:7px;height:7px;background:#fff;transform:rotate(45deg)"></span></span>
-    <span style="display:flex;align-items:center;gap:24px;padding-right:24px;white-space:nowrap"><span>Thursday – Monday · 11 AM – 5 PM</span><span style="width:7px;height:7px;background:#fff;transform:rotate(45deg)"></span></span>
-    <span style="display:flex;align-items:center;gap:24px;padding-right:24px;white-space:nowrap"><span>Grounds open daily</span><span style="width:7px;height:7px;background:#fff;transform:rotate(45deg)"></span></span>
-    <span style="display:flex;align-items:center;gap:24px;padding-right:24px;white-space:nowrap"><span>Water Mill, New York</span><span style="width:7px;height:7px;background:#fff;transform:rotate(45deg)"></span></span>
-    <span style="display:flex;align-items:center;gap:24px;padding-right:24px;white-space:nowrap"><span>Members get in free</span><span style="width:7px;height:7px;background:#fff;transform:rotate(45deg)"></span></span>
-  </div>
-</div>
-
-<section style="padding:56px 20px 8px;display:grid;gap:20px">
-  <h2 data-reveal="1" style="margin:0;font-size:32px;line-height:1.02;font-weight:700;letter-spacing:-.03em;text-wrap:balance">Art and artists of the East End, since 1898.</h2>
-  <p data-reveal="1" style="margin:0;font-size:15px;line-height:1.6;color:#444;text-wrap:pretty">Several galleries are temporarily closed for installation through <strong style="color:#111">September 25</strong>. Check what’s on view before you visit.</p>
-</section>
-
-<section id="m-on-view" style="padding:48px 0 56px">
-  <div style="padding:0 20px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px">
-    <h2 style="margin:0;font-size:64px;line-height:.85;font-weight:800;letter-spacing:-.045em;text-transform:uppercase">On<br/>View</h2>
-    <span style="font-size:12px;font-weight:700;letter-spacing:.14em"><span id="m-exIndex">01</span> / 05</span>
-  </div>
-  <div id="m-track" style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 20px;scroll-padding:0 20px">
-    <a href="#m-on-view" style="flex:0 0 82%;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px">
-      <div style="position:relative;aspect-ratio:4/5;overflow:hidden;background:#efefef">
-        <img src="./uploads/CHA-24-035a-hr-1400x580.jpg" alt="Installation view" style="height:100%;object-fit:cover"/>
-        <span style="position:absolute;top:12px;left:12px;background:#fff;color:#111;padding:5px 9px;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Galleries</span>
-      </div>
-      <div style="display:grid;gap:6px">
-        <span style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#555">01 · Aug 1 – Nov 8</span>
-        <h3 style="margin:0;font-size:20px;line-height:1.12;font-weight:700;letter-spacing:-.015em;text-wrap:balance">Until the Moon Comes Over the Mountain</h3>
-      </div>
-    </a>
-    <a href="#m-on-view" style="flex:0 0 82%;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px">
-      <div style="position:relative;aspect-ratio:4/5;overflow:hidden;background:#efefef">
-        <img src="./uploads/Indiana-Installation-Stills-5-1400x1049.jpg" alt="Sculptures in the meadow" style="height:100%;object-fit:cover"/>
-        <span style="position:absolute;top:12px;left:12px;background:#fff;color:#111;padding:5px 9px;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">South Meadow</span>
-      </div>
-      <div style="display:grid;gap:6px">
-        <span style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#555">02 · To Jan 13, 2027</span>
-        <h3 style="margin:0;font-size:20px;line-height:1.12;font-weight:700;letter-spacing:-.015em;text-wrap:balance">Robert Indiana: ONE Through ZERO (The Ten Numbers)</h3>
-      </div>
-    </a>
-    <a href="#m-on-view" style="flex:0 0 82%;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px">
-      <div style="position:relative;aspect-ratio:4/5;overflow:hidden;background:#efefef">
-        <img src="./uploads/LEAD-IMAGE_GJM8520-1400x933.jpg" alt="Installation view" style="height:100%;object-fit:cover"/>
-        <span style="position:absolute;top:12px;left:12px;background:#fff;color:#111;padding:5px 9px;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Galleries</span>
-      </div>
-      <div style="display:grid;gap:6px">
-        <span style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#555">03 · Jun 27 – Nov 1</span>
-        <h3 style="margin:0;font-size:20px;line-height:1.12;font-weight:700;letter-spacing:-.015em;text-wrap:balance">Tony Bechara: An Artist of Many Worlds</h3>
-      </div>
-    </a>
-    <a href="#m-on-view" style="flex:0 0 82%;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px">
-      <div style="position:relative;aspect-ratio:4/5;overflow:hidden;background:#efefef">
-        <img src="./uploads/WHIPT184-detail-hi-res-1400x1105.jpg" alt="Reseeding Chaco, 2026" style="height:100%;object-fit:cover"/>
-        <span style="position:absolute;top:12px;left:12px;background:#fff;color:#111;padding:5px 9px;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Fresh Paint</span>
-      </div>
-      <div style="display:grid;gap:6px">
-        <span style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#555">04 · Jun 4 – Sep 28</span>
-        <h3 style="margin:0;font-size:20px;line-height:1.12;font-weight:700;letter-spacing:-.015em;text-wrap:balance">FRESH PAINT: Emmi Whitehorse</h3>
-      </div>
-    </a>
-    <a href="#m-on-view" style="flex:0 0 82%;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px">
-      <div style="position:relative;aspect-ratio:4/5;overflow:hidden;background:#efefef">
-        <img src="./uploads/06.15.26-PARRISH-SONY-15-1400x933.jpg" alt="Rose series installation" style="height:100%;object-fit:cover"/>
-        <span style="position:absolute;top:12px;left:12px;background:#fff;color:#111;padding:5px 9px;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">South Meadow</span>
-      </div>
-      <div style="display:grid;gap:6px">
-        <span style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#555">05 · To Mar 31, 2028</span>
-        <h3 style="margin:0;font-size:20px;line-height:1.12;font-weight:700;letter-spacing:-.015em;text-wrap:balance">Will Ryman: Shanghai 6</h3>
-      </div>
-    </a>
-  </div>
-  <div style="margin:24px 20px 0;height:2px;background:#e4e4e4"><div id="m-trackBar" style="height:100%;width:20.0%;background:#111;transition:width 200ms"></div></div>
-</section>
-
-<section style="margin:0 20px;background:#111;color:#fff;padding:28px 22px;display:grid;gap:16px">
-  <span style="font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Opening Sept 25</span>
-  <h3 style="margin:0;font-size:24px;line-height:1.08;font-weight:700;letter-spacing:-.02em">Abstract Expressionism: The East End, 1940 to Today</h3>
-  <a href="#m-events" style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Member opening →</a>
-</section>
-
-<section id="m-events" style="margin-top:56px;padding:56px 20px;background:#f3f3f3">
-  <h2 data-reveal="1" style="margin:0 0 28px;font-size:48px;line-height:.9;font-weight:800;letter-spacing:-.04em;text-transform:uppercase">Upcoming<br/>Events</h2>
-  <div style="border-top:1px solid #111">
-    <a href="#m-events" data-reveal="1" class="act-dark" style="display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;align-items:start;padding:20px 0;border-bottom:1px solid #111">
-      <span style="display:flex;flex-direction:column;line-height:1"><span style="font-size:36px;font-weight:800;letter-spacing:-.04em">25</span><span style="font-size:10px;font-weight:700;letter-spacing:.2em;margin-top:4px">SEP</span></span>
-      <span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#555">Member Opening · 5:30 PM</span><span style="font-size:17px;font-weight:600;line-height:1.25">Abstract Expressionism: The East End, 1940 to Today</span></span>
-    </a>
-    <a href="#m-events" data-reveal="1" class="act-dark" style="display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;align-items:start;padding:20px 0;border-bottom:1px solid #111">
-      <span style="display:flex;flex-direction:column;line-height:1"><span style="font-size:36px;font-weight:800;letter-spacing:-.04em">27</span><span style="font-size:10px;font-weight:700;letter-spacing:.2em;margin-top:4px">SEP</span></span>
-      <span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#555">Family · 11 AM</span><span style="font-size:17px;font-weight:600;line-height:1.25">Imagination Play Project Pop-Up</span></span>
-    </a>
-    <a href="#m-events" data-reveal="1" class="act-dark" style="display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;align-items:start;padding:20px 0;border-bottom:1px solid #111">
-      <span style="display:flex;flex-direction:column;line-height:1"><span style="font-size:36px;font-weight:800;letter-spacing:-.04em">03</span><span style="font-size:10px;font-weight:700;letter-spacing:.2em;margin-top:4px">OCT</span></span>
-      <span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#555">Tour · 2 PM</span><span style="font-size:17px;font-weight:600;line-height:1.25">Docent-Led Tour</span></span>
-    </a>
-    <a href="#m-events" data-reveal="1" class="act-dark" style="display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;align-items:start;padding:20px 0;border-bottom:1px solid #111">
-      <span style="display:flex;flex-direction:column;line-height:1"><span style="font-size:36px;font-weight:800;letter-spacing:-.04em">16</span><span style="font-size:10px;font-weight:700;letter-spacing:.2em;margin-top:4px">OCT</span></span>
-      <span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#555">Curator Tour · 3 PM</span><span style="font-size:17px;font-weight:600;line-height:1.25">Tony Bechara: An Artist of Many Worlds</span></span>
-    </a>
-  </div>
-  <a href="#m-events" style="margin-top:24px;height:52px;display:flex;align-items:center;justify-content:center;border:1px solid #111;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Full calendar →</a>
-</section>
-
-<section id="m-collection" style="background:#111;color:#fff;padding:56px 20px;display:grid;gap:24px">
-  <figure data-reveal="1" style="margin:0;display:grid;gap:10px">
-    <div style="aspect-ratio:4/3;overflow:hidden"><img src="./uploads/Chase-Bayberry-Bush-800x571.jpg" alt="William Merritt Chase, The Big Bayberry Bush" loading="lazy" style="height:100%;object-fit:cover"/></div>
-    <figcaption style="font-size:11px;line-height:1.6;color:#bdbdbd">William Merritt Chase, <em>The Big Bayberry Bush</em>, ca. 1895.</figcaption>
-  </figure>
-  <span style="font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase">Permanent Collection</span>
-  <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
-    <span id="m-count" style="font-size:80px;font-weight:800;line-height:.85;letter-spacing:-.05em">0</span>
-    <span style="font-size:14px;font-weight:500;max-width:14ch;line-height:1.3">paintings, sculptures &amp; works on paper</span>
-  </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-    <a href="#m-collection" style="height:52px;display:flex;align-items:center;justify-content:center;background:#fff;color:#111;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Artist Stories</a>
-    <a href="#m-collection" style="height:52px;display:flex;align-items:center;justify-content:center;border:1px solid #fff;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Browse</a>
-  </div>
-</section>
-
-<section style="padding:56px 20px">
-  <h2 data-reveal="1" style="margin:0 0 28px;font-size:44px;line-height:.9;font-weight:800;letter-spacing:-.04em;text-transform:uppercase">Parrish Online</h2>
-  <div style="border-top:1px solid #111">
-    <a href="#m-top" data-reveal="1" style="display:grid;gap:12px;padding:22px 0;border-bottom:1px solid #111">
-      <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase"><span>Instagram</span><span>01</span></div>
-      <p style="margin:0;font-size:18px;line-height:1.3;font-weight:600;text-wrap:pretty">New, unique insights into the art and artists in our collection. →</p>
-    </a>
-    <a href="#m-top" data-reveal="1" style="display:grid;gap:12px;padding:22px 0;border-bottom:1px solid #111">
-      <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase"><span>Education</span><span>02</span></div>
-      <p style="margin:0;font-size:18px;line-height:1.3;font-weight:600;text-wrap:pretty">Make art now: live and recorded classes and home art studios. →</p>
-    </a>
-    <a href="#m-top" data-reveal="1" style="display:grid;gap:12px;padding:22px 0;border-bottom:1px solid #111">
-      <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase"><span>Programs</span><span>03</span></div>
-      <p style="margin:0;font-size:18px;line-height:1.3;font-weight:600;text-wrap:pretty">Inspiring talks, tours, and more featuring artists and curators. →</p>
-    </a>
-  </div>
-</section>
-
-<footer id="m-visit" style="background:#111;color:#fff;padding:56px 20px 24px;overflow:hidden;display:grid;gap:36px">
-  <div style="display:grid;gap:10px">
-    <span style="font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#bdbdbd">Museum Hours</span>
-    <p style="margin:0;font-size:20px;line-height:1.35;font-weight:600">Thursday – Monday<br/>11 AM – 5 PM</p>
-    <p style="margin:0;font-size:13px;color:#d6d6d6">Grounds open daily.</p>
-  </div>
-  <div style="display:grid;gap:10px">
-    <span style="font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#bdbdbd">Find Us</span>
-    <p style="margin:0;font-size:20px;line-height:1.35;font-weight:600">279 Montauk Highway<br/>Water Mill, NY 11976</p>
-    <a href="tel:6312832118" style="font-size:14px;color:#d6d6d6;min-height:44px;display:flex;align-items:center">631-283-2118</a>
-  </div>
-  <div style="display:grid;gap:10px">
-    <span style="font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#bdbdbd">Mailing List</span>
-    <p id="m-joined" hidden style="margin:0;font-size:17px;font-weight:600">Thank you — you’re on the list.</p>
-    <form id="m-join" style="display:flex;border-bottom:1px solid #fff">
-      <input type="email" required="" placeholder="Email address" aria-label="Email address" style="flex:1;min-width:0;background:transparent;border:0;color:#fff;font:inherit;font-size:16px;padding:12px 0;outline:none"/>
-      <button type="submit" style="background:transparent;border:0;color:#fff;font:inherit;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer">Sign up →</button>
-    </form>
-  </div>
-  <div style="font-size:23vw;font-weight:800;letter-spacing:-.06em;line-height:.8;white-space:nowrap">PARRISH</div>
-  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;color:#bdbdbd"><span>© 2026 Parrish Art Museum</span><span>Privacy · Contact</span></div>
-</footer>
-
-<a href="#m-visit" id="m-bar" style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:55;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#111;color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transform:translateY(160%);transition:transform .4s cubic-bezier(.2,.7,.2,1)"><span>Open today · 11–5</span><span>Visit →</span></a>
-</div>
-
 <script src="./concept.js"></script>
-<script src="./mobile.js"></script>
 </body>
 </html>

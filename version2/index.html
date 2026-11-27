@@ -6,6 +6,7 @@
 <title>Parrish Art Museum — Option 1 Masthead</title>
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="preload" href="./assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/manrope-latin-wght-normal-DHIcAJRg.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Concept styles (verbatim) */
 @font-face{font-family:"Manrope";src:url("./assets/manrope-latin-wght-normal-DHIcAJRg.woff2") format("woff2");font-weight:400 800;font-display:swap}
@@ -13,154 +14,349 @@
 @font-face{font-family:"Instrument Serif";src:url("./assets/instrument-serif-latin-400-italic-DKMiL14s.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#f1efe8;color:#171915;font-family:"Manrope",sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
-a{color:#171915}
-a:hover{color:#216d74}
+body{margin:0;color:#111;font-family:"Manrope",sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:#111}
+a:hover{color:#111;opacity:.75}
 img{display:block;width:100%}
-::selection{background:#59c3cf;color:#171915}
-section[id]{scroll-margin-top:84px}
-@media (max-width:700px){section[id]{scroll-margin-top:110px}[data-r~="r1"]{padding:10px 16px 0 !important;gap:0 12px !important}[data-r~="r2"]{grid-row:2 !important;grid-column:1 / -1 !important;justify-content:center !important;gap:28px !important;margin-top:8px !important;border-top:1px solid rgba(23,25,21,.12) !important}[data-r~="r3"]{min-height:44px !important;display:flex !important;align-items:center !important}[data-r~="r4"]{grid-column:2 !important}[data-r~="r5"]{grid-column:3 !important;gap:14px !important}[data-r~="r6"]{height:calc(100svh - 106px) !important;min-height:560px !important;max-height:820px !important}[data-r~="r7"]{padding:0 20px 28px !important;gap:24px !important}[data-r~="r8"]{font-size:clamp(3.4rem,16vw,5rem) !important}[data-r~="r9"]{padding:64px 0 !important}[data-r~="r10"]{padding:0 20px 32px !important}[data-r~="r11"]{font-size:clamp(3rem,13vw,4rem) !important}[data-r~="r12"]{padding:0 20px !important;scroll-padding:0 20px !important;gap:14px !important}[data-r~="r13"]{flex:0 0 84% !important}[data-r~="r14"]{flex:0 0 72% !important}[data-r~="r15"]{flex:0 0 80% !important}[data-r~="r16"]{flex:0 0 60% !important;padding:24px !important}[data-r~="r17"]{padding:64px 20px !important}[data-r~="r18"]{margin-bottom:36px !important}[data-r~="r19"]{min-height:200px !important;padding:18px !important}[data-r~="r20"]{font-size:60px !important}[data-r~="r21"]{font-size:1.5rem !important;line-height:1.05 !important}[data-r~="r22"]{min-height:640px !important;padding:260px 16px 16px !important}[data-r~="r23"]{padding:72px 20px !important;gap:28px !important}[data-r~="r24"]{font-size:clamp(3.6rem,17vw,5rem) !important}[data-r~="r25"]{padding:56px 20px 24px !important}[data-r~="r26"]{gap:24px 40px !important}}
+::selection{background:#65CBE1;color:#111}
+:focus-visible{outline:3px solid #111;outline-offset:3px}
+section[id]{scroll-margin-top:150px}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.eyebrow{margin:0 0 20px;font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+.ul{color:#111;text-decoration:none;font-size:12px;font-weight:720;padding-bottom:6px;border-bottom:2px solid #65CBE1}
+.dots{background-image:radial-gradient(#111 30%,transparent 32%);background-size:20px 20px}
+.dots-w{background-image:radial-gradient(#fff 30%,transparent 32%);background-size:20px 20px}
+/* header */
+.p-util{background:#111;color:#fff;font-size:10px;letter-spacing:.09em;text-transform:uppercase}
+.p-util__in{max-width:1600px;margin:0 auto;padding:7px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.p-util p{margin:0;display:flex;align-items:center;gap:8px}
+.p-util a{color:#fff;text-decoration:none}
+.p-util a:hover{color:#65CBE1;opacity:1}
+.p-dot{width:7px;height:7px;border-radius:50%;background:#65CBE1;display:inline-block}
+.p-util__r{display:flex;align-items:center;gap:18px;margin-left:auto}
+.p-ibtn{background:none;border:0;color:#fff;padding:4px;display:flex;cursor:pointer}
+.p-lang{display:flex;border:1px solid rgba(255,255,255,.5)}
+.p-lang button{background:transparent;color:#fff;border:0;padding:3px 8px;font:inherit;font-size:10px;font-weight:700;letter-spacing:.1em;cursor:pointer}
+.p-lang button[aria-pressed="true"]{background:#fff;color:#111}
+.p-tix{background:#65CBE1;color:#111 !important;padding:6px 12px;font-weight:750}
+.p-navwrap{max-width:1600px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:28px}
+.p-nav{display:flex;gap:clamp(14px,1.8vw,30px)}
+.p-nav--l{justify-self:end}.p-nav--r{justify-self:start}
+.p-ni{position:relative;display:flex}
+.p-ni>a{display:flex;align-items:center;padding:32px 0;font-size:12px;font-weight:700;white-space:nowrap;text-decoration:none;border-bottom:3px solid transparent}
+.p-ni:hover>a,.p-ni:focus-within>a{border-bottom-color:#65CBE1;opacity:1}
+.p-dd{position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:250px;background:#fff;border-top:3px solid #65CBE1;box-shadow:0 18px 40px rgba(0,0,0,.12);padding:20px 24px 24px;display:none;flex-direction:column;gap:11px;font-size:14px;z-index:5}
+.p-dd--r{left:auto;right:0;transform:none}
+.p-ni:hover .p-dd,.p-ni:focus-within .p-dd{display:flex}
+.p-ni:hover .p-dd--wide,.p-ni:focus-within .p-dd--wide{display:grid;grid-template-columns:1fr 1fr;gap:11px 28px;align-items:start;min-width:470px}
+.p-dd a{font-weight:600;text-decoration:none}
+.p-dd a:hover{opacity:1;text-decoration:underline;text-decoration-color:#65CBE1;text-decoration-thickness:3px;text-underline-offset:4px}
+.p-dd small{display:block;font-size:12px;color:#5a5a5a;font-style:italic;margin-top:-4px}
+.p-col{display:flex;flex-direction:column;gap:11px}
+.p-sub{display:flex;flex-direction:column;gap:7px;padding-left:12px;border-left:2px solid #65CBE1;font-size:13px}
+.p-sub a{font-weight:500}
+.p-wm{justify-self:center;display:flex;flex-direction:column;align-items:center;line-height:.9;padding:18px 0;font-weight:800;letter-spacing:-.045em;text-decoration:none;color:#111}
+.p-wm span:first-child{font-size:36px}
+.p-wm span:last-child{font-size:15px;letter-spacing:.32em;margin-top:6px;font-weight:700;margin-right:-.32em}
+.p-menubtn{display:none;justify-self:end;align-self:center;border:0;background:#111;color:#fff;padding:11px 16px;font:inherit;font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.p-search{border-top:1px solid rgba(17,17,17,.15);padding:16px 28px;display:flex;gap:16px;align-items:center;background:#fff}
+.p-search label{font-size:10px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+.p-search input{flex:1;min-width:0;border:0;border-bottom:2px solid #111;padding:8px 0;font:inherit;font-size:20px;outline:none;background:transparent}
+.p-search button{background:none;border:0;font-size:20px;cursor:pointer}
+.p-mm{position:fixed;inset:0;z-index:60;background:#111;color:#fff;overflow:auto;padding:24px 28px 60px}
+.p-mm__top{display:flex;justify-content:space-between;align-items:center}
+.p-mm__top button{background:#65CBE1;color:#111;border:0;padding:11px 16px;font:inherit;font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.p-mm__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:44px 36px;margin-top:56px}
+.p-mm__grid div{display:flex;flex-direction:column;gap:10px}
+.p-mm__grid h2{margin:0 0 6px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;padding-bottom:12px;border-bottom:2px solid #65CBE1}
+.p-mm__grid a{font-size:15px;color:#fff;text-decoration:none}
+/* banner */
+.p-banner{overflow:hidden;background:#111;color:#fff;padding:15px 0}
+.p-banner__row{display:flex;gap:36px;padding-right:36px;align-items:center;white-space:nowrap;font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+.p-banner__row i{width:8px;height:8px;border-radius:50%;background:#65CBE1;display:inline-block}
+/* info */
+.p-info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.p-info>a{display:flex;flex-direction:column;gap:12px;padding:28px;text-decoration:none;color:#111;transition:background .2s}
+.p-info span{font-size:10px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+.p-info strong{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;line-height:1.02}
+.p-info p{margin:0;font-size:13px;color:#4a4a4a;line-height:1.6}
+.p-info em{font-style:normal;margin-top:auto;font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+.p-free{justify-content:flex-end}
+.p-free>div{background:#65CBE1;padding:22px;display:flex;flex-direction:column;gap:10px}
+.p-free>div p{color:#111;font-weight:600;font-size:14px}
+/* arrows */
+.p-arrow{width:54px;height:54px;border-radius:50%;border:1.5px solid #111;background:#fff;color:#111;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.p-arrow:hover{background:#65CBE1;border-color:#65CBE1}
+.p-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.p-track::-webkit-scrollbar{display:none}
+.p-tag{align-self:flex-start;background:#65CBE1;color:#111;padding:6px 10px;font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+/* upcoming boxes */
+.p-upg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.p-up{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:320px;padding:28px;text-decoration:none;color:#111;transition:transform .2s}
+.p-up:hover{transform:translateY(-4px);opacity:1}
+.p-up--black{background:#111;color:#fff}.p-up--black:hover{color:#fff}
+.p-up--blue{background:#65CBE1}.p-up--blue .p-tag{background:#111;color:#fff}
+.p-up--dots,.p-up--white{background:#fff;border:1.5px solid #111}
+.p-up h3{position:relative;margin:0 0 10px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(1.9rem,2.3vw,2.7rem);line-height:.98;letter-spacing:-.03em}
+.p-up p{position:relative;margin:0 0 14px;font-size:12px;line-height:1.55;opacity:.85}
+.p-up em{position:relative;font-style:normal;font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+.p-up .dots{position:absolute;right:-36px;bottom:-36px;width:150px;height:150px;border-radius:50%}
+.p-up .p-tag{position:relative}
+/* stay connected */
+.p-stay{position:relative;overflow:hidden;background:#65CBE1;color:#111}
+.p-stay>.dots{position:absolute;right:-70px;top:-70px;width:300px;height:300px;border-radius:50%}
+.p-stay__in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,80px);align-items:end}
+.p-stay h2{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(4rem,8vw,9rem);line-height:.84;letter-spacing:-.055em}
+.p-stay__msg{margin:22px 0 0;font-size:clamp(17px,1.5vw,21px);font-weight:650;line-height:1.4;max-width:30ch}
+.p-stay label{display:block;margin-bottom:10px;font-size:10px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+.p-field{display:flex;flex-wrap:wrap;border:2px solid #111;background:#fff}
+.p-field input{flex:1 1 220px;min-width:0;border:0;padding:16px 18px;font:inherit;font-size:16px;outline:none;background:transparent}
+.p-field button{border:0;background:#111;color:#fff;padding:16px 24px;font:inherit;font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.p-ok{margin:0;font-size:22px;font-weight:700}
+.p-soc{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.p-soc a{width:46px;height:46px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;transition:background .2s,color .2s}
+.p-soc a:hover{background:#fff;color:#111;opacity:1}
+/* footer */
+.p-foot{background:#111;color:#f3f3f3}
+.p-foot__top{display:flex;justify-content:space-between;gap:60px;padding-bottom:64px;border-bottom:1px solid rgba(255,255,255,.2);flex-wrap:wrap}
+.p-foot__wm{display:flex;flex-direction:column;line-height:.9;font-weight:800;letter-spacing:-.045em;color:#fff;text-decoration:none}
+.p-foot__wm span:first-child{font-size:clamp(2rem,4vw,4rem)}
+.p-foot__wm span:last-child{color:#65CBE1;font-size:clamp(.9rem,1.4vw,1.4rem);letter-spacing:.3em;margin-top:6px}
+.p-fnews{width:min(100%,460px)}
+.p-fnews>p{margin:0 0 20px;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(1.8rem,2.5vw,3.1rem);line-height:1}
+.p-fnews label{display:block;margin-bottom:8px;color:rgba(255,255,255,.7);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.p-fnews__f{display:flex;border-bottom:1px solid rgba(255,255,255,.55)}
+.p-fnews__f input{flex:1;min-width:0;background:transparent;border:0;padding:13px 0;color:#fff;font:inherit;font-size:13px;outline:0}
+.p-fnews__f button{border:0;background:transparent;color:#65CBE1;font:inherit;font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.p-fsoc{display:flex;gap:10px;margin-top:22px}
+.p-fsoc a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.45);display:grid;place-items:center;color:#fff}
+.p-fsoc a:hover{background:#65CBE1;border-color:#65CBE1;color:#111;opacity:1}
+.p-fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:50px;padding:56px 0 64px}
+.p-fgrid>div{display:flex;flex-direction:column;align-items:flex-start}
+.p-fgrid span{margin-bottom:20px;color:#65CBE1;font-size:9px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+.p-fgrid p,.p-fgrid address{margin:0 0 18px;color:rgba(255,255,255,.75);font-style:normal;font-size:12px;line-height:1.75}
+.p-fgrid a{margin-bottom:10px;font-size:12px;color:#fff;text-decoration:none}
+.p-fgrid a:hover{color:#65CBE1;opacity:1}
+.p-opp{font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:11px !important;border-bottom:2px solid #65CBE1;padding-bottom:4px}
+.p-fbot{padding-top:22px;border-top:1px solid rgba(255,255,255,.2);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:rgba(255,255,255,.8);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.p-fbot p{margin:0}
+@media (max-width:1180px){.p-nav{display:none}.p-menubtn{display:block}.p-navwrap{grid-template-columns:auto 1fr}.p-wm{justify-self:start}}
+@media (max-width:960px){.p-hide{display:none !important}.p-info,.p-upg{grid-template-columns:1fr 1fr}.p-stay__in{grid-template-columns:1fr}.p-fgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.p-util__in,.p-navwrap{padding-left:18px;padding-right:18px}.p-hide2{display:none !important}.p-wm span:first-child{font-size:24px}.p-wm span:last-child{font-size:11px}.p-info,.p-upg,.p-fgrid{grid-template-columns:1fr}.p-arrow{width:46px;height:46px}}
 
-/* Standalone runtime: hover states and responsive event columns (evCols) */
-.hv-1:hover{background:#59c3cf!important;color:#171915!important}
-.hv-2:hover{gap:18px!important;color:#171915!important}
-.hv-3:hover{background:#171915!important;color:#fff!important}
+body{background:#fff}
+
+.m-card{scroll-snap-align:start;color:#111;text-decoration:none}
+.m-card:hover{opacity:1}
+.m-upcard{scroll-snap-align:start;position:relative;overflow:hidden;background:#111;color:#fff;text-decoration:none;padding:30px;display:flex;flex-direction:column;justify-content:space-between;min-height:420px}
+.m-upcard:hover{color:#fff;opacity:1}
+.m-evgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.2)}
+.m-ev{min-height:460px;padding:20px 20px 28px;background:#111;color:#f3f3f3;text-decoration:none;display:flex;flex-direction:column;transition:background 220ms,color 220ms}
+.m-ev:hover{background:#65CBE1;color:#111;opacity:1}
+.m-ev__img{aspect-ratio:3/2;overflow:hidden;background:#333}
+.m-ev__type{font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:#65CBE1}
+.m-ev:hover .m-ev__type{color:#111}
+.m-hero__cap{max-width:1600px;margin:0 auto;padding:40px 28px 0;display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:end}
+.m-statement{max-width:1600px;margin:0 auto;padding:clamp(90px,10vw,160px) 28px 40px;display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:end}
+@media (max-width:960px){.m-hero__cap,.m-statement{grid-template-columns:1fr}.m-evgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.m-evgrid{grid-template-columns:1fr}.m-hero__img{height:58svh !important}}
+
+
+/* Standalone runtime: hover states and state-driven blocks */
+.hv-1:hover{background:#65CBE1!important;color:#111!important;opacity:1!important}
+.hv-2:hover{background:#f4f4f4!important;opacity:1!important}
+.hv-3:hover{opacity:1!important}
 .hv-4:hover{transform:scale(1.04)!important}
-.hv-5:hover{color:#59c3cf!important}
-.hv-6:hover{transform:translateY(-3px)!important;color:#fff!important}
-.evgrid{grid-template-columns:repeat(1,minmax(0,1fr))}
-@media (min-width:340px){.evgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1100px){.evgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hv-5:hover{color:#65CBE1!important;opacity:1!important}
+.hv-6:hover{background:#111!important;color:#fff!important;opacity:1!important}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div id="top" style="background:#f1efe8;overflow:clip">
-<header style="position:sticky;top:0;z-index:50;background:rgba(241,239,232,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(23,25,21,.2)">
-  <div data-r="r1" style="max-width:1600px;margin:0 auto;padding:16px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px">
-    <nav data-r="r2" style="display:flex;flex-wrap:wrap;gap:8px 28px">
-      <a data-r="r3" href="#exhibitions" style="text-decoration:none;font-size:12px;font-weight:650">On view</a>
-      <a data-r="r3" href="#events" style="text-decoration:none;font-size:12px;font-weight:650">Programs</a>
-      <a data-r="r3" href="#about" style="text-decoration:none;font-size:12px;font-weight:650">Visit</a>
-    </nav>
-    <a data-r="r4" href="#top" style="display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#171915;font-size:clamp(18px,2vw,26px);font-weight:800;line-height:.9;letter-spacing:-.045em"><span>PARRISH</span><span style="color:#216d74;font-size:.62em;letter-spacing:.2em;margin-top:4px">ART MUSEUM</span></a>
-    <div data-r="r5" style="display:flex;justify-content:flex-end;align-items:center;gap:22px">
-      <a data-r="r3" href="https://parrishart.org/support/membership/" target="_blank" rel="noreferrer" style="text-decoration:none;font-size:12px;font-weight:650">Join</a>
-      <a class="hv-1" href="https://parrishart.org/visit/" target="_blank" rel="noreferrer" style="padding:12px 16px;background:#171915;color:#fff;text-decoration:none;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;transition:background 180ms,color 180ms">Tickets</a>
+<div id="top" style="background:#fff;overflow:clip">
+<header style="position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid rgba(17,17,17,.15)">
+  <div class="p-util"><div class="p-util__in">
+    <p class="p-hide"><span class="p-dot" aria-hidden="true"></span>Galleries open Thu–Mon, 11 AM–5 PM</p>
+    <div class="p-util__r">
+      <button class="p-ibtn" type="button" data-act="toggleSearch" aria-label="Search" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"></circle><path d="M16 16l5.5 5.5"></path></svg></button>
+      <div class="p-lang" role="group" aria-label="Language"><button type="button" data-act="setEn" aria-pressed="true">EN</button><button type="button" data-act="setEs" aria-pressed="false">ES</button></div>
+      <a class="p-hide2" href="https://parrishart.org/support/membership/" target="_blank" rel="noreferrer">Become a Member</a>
+      <a class="p-tix" href="https://parrishart.org/visit/" target="_blank" rel="noreferrer">Tickets</a>
     </div>
+  </div></div>
+  <div class="p-navwrap">
+    <nav class="p-nav p-nav--l" aria-label="Primary navigation, left"><div class="p-ni"><a href="#visit">Visit</a><div class="p-dd"><a href="#top">Plan Your Visit</a><a href="#top">Explore for Free</a><small>Creativity Lounge, Gift Shop, Café, The Meadows &amp; Grounds</small><a href="#top">Become a Member</a><a href="#top">Shop + Dine</a><a href="#top">Accessibility</a><a href="#top">Free Digital Guide</a><small>Bloomberg Connects</small></div></div><div class="p-ni"><a href="#exhibitions">Exhibitions</a><div class="p-dd"><a href="#top">On View</a><a href="#top">Upcoming Exhibitions</a><a href="#top">Past Exhibitions</a><a href="#top">The Meadow</a><small>Outdoor Sculpture, Façade Projects &amp; Local Ecology</small></div></div><div class="p-ni"><a href="#events">Programs &amp; Events</a><div class="p-dd"><a href="#top">Calendar</a><a href="#top">Talks + Tours</a><a href="#top">Member Events + Openings</a><a href="#top">Art Classes + Workshops</a><a href="#top">Music + Film</a><a href="#top">Celebrate + Support</a><small>Art Splash, Spring Fling &amp; the Gala</small></div></div><div class="p-ni"><a href="#top">Education</a><div class="p-dd"><a href="#top">Children + Families</a><a href="#top">Teens</a><a href="#top">School Programs</a><a href="#top">Summer Camp</a><a href="#top">Student Exhibition</a><a href="#top"><em>ACCESS PARRISH</em></a></div></div></nav>
+    <a href="#top" class="p-wm" aria-label="Parrish Art Museum, home"><span>PARRISH</span><span>ART MUSEUM</span></a>
+    <nav class="p-nav p-nav--r" aria-label="Primary navigation, right"><div class="p-ni"><a href="#about">About</a><div class="p-dd"><a href="#top">Mission + History</a><a href="#top">Staff + Trustees</a><a href="#top">Architecture + Landscape</a><a href="#top">Annual Reports</a><a href="#top">News</a><a href="#top">Opportunities</a></div></div><div class="p-ni"><a href="#top">Art &amp; Artists</a><div class="p-dd"><a href="#top">Art</a><small>Permanent Collection</small><a href="#top">Artists</a><small>Map of Artist Places on the East End</small><a href="#top">Publications</a></div></div><div class="p-ni"><a href="#join">Join &amp; Give</a><div class="p-dd p-dd--r p-dd--wide"><div class="p-col"><a href="#join">Become a Member</a><a href="#top">Resident Pass Program</a><a href="#top">Corporate Support</a><a href="#top">Business Members</a></div><div class="p-col"><a href="#top">Ways to Give</a><div class="p-sub"><a href="#top">Annual Fund</a><a href="#top">Membership</a><a href="#top">Gifts of Art</a><a href="#top">Support a Program or Exhibition</a><a href="#top">Corporate Engagement</a><a href="#top">Planned Giving</a><a href="#top">Bench Project</a><a href="#top">Trips</a><a href="#top">Benefit Events</a><a href="#top">Acquisitions Circle</a></div></div></div></div><div class="p-ni"><a href="#top">Private Events</a><div class="p-dd p-dd--r"><a href="#top">Parrish Events</a><a href="#top">Host Your Event</a><a href="#top">Corporate Events</a><a href="#top">Past Events + Galas</a></div></div></nav>
+    <button class="p-menubtn" type="button" data-act="toggleMenu" aria-expanded="false">Menu</button>
+  </div>
+  <div data-state="searchOpen" style="display:contents" hidden>
+    <div class="p-search"><label for="q">Search</label><input id="q" type="search" placeholder="Exhibitions, artists, events…"><button type="button" data-act="toggleSearch" aria-label="Close search">✕</button></div>
   </div>
 </header>
-
-<main>
-<section data-r="r6" data-screen-label="Hero" style="position:relative;height:min(90vh,980px);min-height:620px;overflow:hidden;background:#23231f">
-  <img src="./images/abstract-expressionism-1600.webp" alt="Expressive abstract painting featured in The East End, 1940 to Today" data-parallax="0.12" style="position:absolute;inset:0;height:100%;object-fit:cover;will-change:transform"/>
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.72))"></div>
-  <div data-r="r7" style="position:absolute;left:0;right:0;bottom:0;max-width:1600px;margin:0 auto;padding:0 28px clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px;color:#fff">
-    <h1 data-r="r8" data-reveal="" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(4.2rem,11vw,12.5rem);font-weight:400;line-height:.82;letter-spacing:-.05em">The East End,<br/><em style="color:#59c3cf">in abstraction.</em></h1>
-    <div data-reveal="" style="width:min(100%,340px);display:grid;gap:18px;padding-bottom:12px">
-      <span style="font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase">Sep 27, 2026 — Feb 14, 2027</span>
-      <p style="margin:0;font-size:14px;line-height:1.65;color:rgba(255,255,255,.88)">Abstract Expressionism: The East End, 1940 to Today traces how artists transformed the light and land of Long Island.</p>
-      <a class="hv-2" href="https://parrishart.org/exhibitions/abstract-expressionism/" target="_blank" rel="noreferrer" style="justify-self:start;display:inline-flex;align-items:center;gap:12px;padding:14px 18px;background:#59c3cf;color:#171915;text-decoration:none;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.08em;transition:gap 180ms">Explore the exhibition <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
-    </div>
-  </div>
-</section>
-
-<div aria-hidden="true" style="overflow:hidden;background:#59c3cf;color:#171915;padding:18px 0;border-bottom:1px solid #171915">
-  <div data-marquee="" style="display:flex;width:max-content;will-change:transform">
-    <div style="display:flex;gap:44px;padding-right:44px;align-items:center;white-space:nowrap;font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase"><span>Galleries open Thu–Mon, 11–5</span><span>✶</span><span>Abstract Expressionism</span><span>✶</span><span>Flower Nest</span><span>✶</span><span>Until the Moon Comes Over the Mountain</span><span>✶</span><span>Water Mill, New York</span><span>✶</span></div>
-    <div style="display:flex;gap:44px;padding-right:44px;align-items:center;white-space:nowrap;font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase"><span>Galleries open Thu–Mon, 11–5</span><span>✶</span><span>Abstract Expressionism</span><span>✶</span><span>Flower Nest</span><span>✶</span><span>Until the Moon Comes Over the Mountain</span><span>✶</span><span>Water Mill, New York</span><span>✶</span></div>
+<div data-state="menuOpen" style="display:contents" hidden>
+  <div class="p-mm" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="p-mm__top"><span style="font-weight:800;letter-spacing:-.04em;font-size:22px">PARRISH</span><button type="button" data-act="toggleMenu">Close ✕</button></div>
+    <div class="p-mm__grid"><div><h2>Visit</h2><a href="#top" data-act="closeMenu">Plan Your Visit</a><a href="#top" data-act="closeMenu">Explore for Free</a><a href="#top" data-act="closeMenu">Become a Member</a><a href="#top" data-act="closeMenu">Shop + Dine</a><a href="#top" data-act="closeMenu">Accessibility</a><a href="#top" data-act="closeMenu">Free Digital Guide</a></div><div><h2>Exhibitions</h2><a href="#top" data-act="closeMenu">On View</a><a href="#top" data-act="closeMenu">Upcoming Exhibitions</a><a href="#top" data-act="closeMenu">Past Exhibitions</a><a href="#top" data-act="closeMenu">The Meadow</a></div><div><h2>Programs &amp; Events</h2><a href="#top" data-act="closeMenu">Calendar</a><a href="#top" data-act="closeMenu">Talks + Tours</a><a href="#top" data-act="closeMenu">Member Events + Openings</a><a href="#top" data-act="closeMenu">Art Classes + Workshops</a><a href="#top" data-act="closeMenu">Music + Film</a><a href="#top" data-act="closeMenu">Celebrate + Support</a></div><div><h2>Education</h2><a href="#top" data-act="closeMenu">Children + Families</a><a href="#top" data-act="closeMenu">Teens</a><a href="#top" data-act="closeMenu">School Programs</a><a href="#top" data-act="closeMenu">Summer Camp</a><a href="#top" data-act="closeMenu">Student Exhibition</a><a href="#top" data-act="closeMenu"><em>ACCESS PARRISH</em></a></div><div><h2>About</h2><a href="#top" data-act="closeMenu">Mission + History</a><a href="#top" data-act="closeMenu">Staff + Trustees</a><a href="#top" data-act="closeMenu">Architecture + Landscape</a><a href="#top" data-act="closeMenu">Annual Reports</a><a href="#top" data-act="closeMenu">News</a><a href="#top" data-act="closeMenu">Opportunities</a></div><div><h2>Art &amp; Artists</h2><a href="#top" data-act="closeMenu">Art</a><a href="#top" data-act="closeMenu">Artists</a><a href="#top" data-act="closeMenu">Publications</a></div><div><h2>Join &amp; Give</h2><a href="#top" data-act="closeMenu">Become a Member</a><a href="#top" data-act="closeMenu">Resident Pass Program</a><a href="#top" data-act="closeMenu">Ways to Give</a><a href="#top" data-act="closeMenu">Corporate Support</a><a href="#top" data-act="closeMenu">Business Members</a></div><div><h2>Private Events</h2><a href="#top" data-act="closeMenu">Parrish Events</a><a href="#top" data-act="closeMenu">Host Your Event</a><a href="#top" data-act="closeMenu">Corporate Events</a><a href="#top" data-act="closeMenu">Past Events + Galas</a></div></div>
   </div>
 </div>
-
-<section data-r="r9" id="exhibitions" data-screen-label="Exhibitions" style="padding:clamp(80px,10vw,150px) 0">
-  <div data-r="r10" style="max-width:1600px;margin:0 auto;padding:0 28px 48px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px">
-    <div data-reveal="">
-      <p style="margin:0 0 22px;font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase">Now at the Parrish</p>
-      <h2 data-r="r11" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(3.4rem,7vw,7.6rem);font-weight:400;line-height:.86;letter-spacing:-.05em">Art in a new light.</h2>
-    </div>
-    <div style="display:flex;gap:10px">
-      <button class="hv-3" type="button" aria-label="Previous" data-act="prev" style="width:54px;height:54px;display:grid;place-items:center;background:transparent;border:1px solid #171915;color:#171915;cursor:pointer;transition:background 180ms,color 180ms"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></button>
-      <button class="hv-1" type="button" aria-label="Next" data-act="next" style="width:54px;height:54px;display:grid;place-items:center;background:#171915;border:1px solid #171915;color:#fff;cursor:pointer;transition:background 180ms,color 180ms"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
-    </div>
+<div class="p-banner" aria-label="Museum notices" style=""><div data-marquee="" style="display:flex;width:max-content;will-change:transform"><div class="p-banner__row"><span>Galleries open Thu–Mon, 11 AM–5 PM</span><i></i><span>Grounds open daily</span><i></i><span>Water Mill, New York</span><i></i><span>Members get in free</span><i></i><span>Explore for free: Café, Gift Shop &amp; Meadows</span><i></i></div><div aria-hidden="true" class="p-banner__row"><span>Galleries open Thu–Mon, 11 AM–5 PM</span><i></i><span>Grounds open daily</span><i></i><span>Water Mill, New York</span><i></i><span>Members get in free</span><i></i><span>Explore for free: Café, Gift Shop &amp; Meadows</span><i></i></div></div></div>
+<main>
+<section data-screen-label="Hero" aria-labelledby="hero-title">
+  <div class="m-hero__img" style="position:relative;height:min(76vh,860px);min-height:460px;overflow:hidden;background:#222">
+    <img src="./images/abstract-expressionism-1600.webp" alt="Expressive abstract painting featured in The East End, 1940 to Today" data-parallax="0.12" style="position:absolute;inset:0;height:100%;object-fit:cover;will-change:transform"/>
+    <div style="position:absolute;top:clamp(20px,4vw,56px);left:max(28px,calc((100vw - 1600px)/2 + 28px));width:150px;background:#65CBE1;color:#111;padding:18px;display:grid"><span style="font-size:9px;font-weight:750;letter-spacing:.12em;text-transform:uppercase">On view</span><strong style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;line-height:1;margin-top:8px">SEP 27</strong><span style="font-size:9px;font-weight:750;letter-spacing:.12em">2026</span><span style="height:1px;background:rgba(0,0,0,.35);margin:14px 0"></span><strong style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;line-height:1">FEB 14</strong><span style="font-size:9px;font-weight:750;letter-spacing:.12em">2027</span></div>
   </div>
-  <div data-r="r12" id="track" style="display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(28px,calc((100vw - 1600px)/2 + 28px));scroll-padding:0 max(28px,calc((100vw - 1600px)/2 + 28px))">
-    <a data-r="r13" data-reveal="" href="https://parrishart.org/exhibitions/abstract-expressionism/" target="_blank" rel="noreferrer" style="flex:0 0 clamp(300px,46vw,720px);scroll-snap-align:start;color:#171915;text-decoration:none">
-      <div style="overflow:hidden;aspect-ratio:1.3;background:#ddd9ce"><img class="hv-4" src="./images/abstract-expressionism-960.webp" alt="Expressive abstract painting" style="height:100%;object-fit:cover;transition:transform 700ms"/></div>
-      <div style="display:flex;justify-content:space-between;gap:16px;margin-top:18px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase"><span>01 · On view</span><span style="color:#4f534b">Sep 27, 2026 — Feb 14, 2027</span></div>
-      <h3 style="margin:14px 0 0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(1.9rem,2.8vw,3.4rem);font-weight:400;line-height:1;letter-spacing:-.03em;text-wrap:balance">Abstract Expressionism: The East End, 1940 to Today</h3>
-    </a>
-    <a data-r="r14" data-reveal="" href="https://parrishart.org/on-view/" target="_blank" rel="noreferrer" style="flex:0 0 clamp(280px,32vw,500px);scroll-snap-align:start;color:#171915;text-decoration:none">
-      <div style="overflow:hidden;aspect-ratio:.86;background:#ddd9ce"><img class="hv-4" src="./images/flower-nest-960.webp" alt="Living sculpture formed from trees and woven branches" style="height:100%;object-fit:cover;transition:transform 700ms"/></div>
-      <div style="display:flex;justify-content:space-between;gap:16px;margin-top:18px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase"><span>02 · On view</span><span style="color:#4f534b">Through Nov 30, 2026</span></div>
-      <h3 style="margin:14px 0 0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(1.8rem,2.4vw,2.8rem);font-weight:400;line-height:1;letter-spacing:-.03em;text-wrap:balance">Mamoun Nukumanu: Flower Nest</h3>
-    </a>
-    <a data-r="r15" data-reveal="" href="https://parrishart.org/on-view/" target="_blank" rel="noreferrer" style="flex:0 0 clamp(300px,40vw,620px);scroll-snap-align:start;color:#171915;text-decoration:none">
-      <div style="overflow:hidden;aspect-ratio:1.1;background:#ddd9ce"><img class="hv-4" src="./images/until-the-moon-960.webp" alt="A bright gallery with contemporary sculpture" style="height:100%;object-fit:cover;transition:transform 700ms"/></div>
-      <div style="display:flex;justify-content:space-between;gap:16px;margin-top:18px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase"><span>03 · On view</span><span style="color:#4f534b">Across the galleries</span></div>
-      <h3 style="margin:14px 0 0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(1.8rem,2.4vw,2.8rem);font-weight:400;line-height:1;letter-spacing:-.03em">Until the Moon Comes Over the Mountain</h3>
-    </a>
-    <a class="hv-1" data-r="r16" href="https://parrishart.org/on-view/" target="_blank" rel="noreferrer" style="flex:0 0 clamp(240px,22vw,340px);scroll-snap-align:start;background:#171915;color:#f3f1ea;text-decoration:none;padding:32px;display:flex;flex-direction:column;justify-content:space-between;transition:background 200ms,color 200ms">
-      <span style="font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase">All exhibitions</span>
-      <span style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(2.4rem,3vw,3.6rem);line-height:.95">See everything on view →</span>
-    </a>
+  <div class="m-hero__cap">
+    <div><p class="eyebrow">Now on view · Abstract Expressionism: The East End, 1940 to Today</p>
+    <h1 id="hero-title" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(3.6rem,8vw,9.5rem);font-weight:400;line-height:.82;letter-spacing:-.05em">The East End,<br/><em style="background:linear-gradient(transparent 70%,#65CBE1 70%)">in abstraction.</em></h1></div>
+    <div style="display:grid;gap:18px;padding-bottom:8px">
+      <p style="margin:0;font-size:14px;line-height:1.65;color:#444">A landmark survey tracing how artists transformed the light and land of Long Island.</p>
+      <a class="hv-1" href="https://parrishart.org/exhibitions/abstract-expressionism/" target="_blank" rel="noreferrer" style="justify-self:start;display:inline-flex;align-items:center;gap:12px;padding:14px 18px;background:#111;color:#fff;text-decoration:none;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.08em">Explore the exhibition →</a>
+    </div>
   </div>
 </section>
 
-<section data-r="r17" id="events" data-screen-label="Events" style="background:#171915;color:#f3f1ea;padding:clamp(80px,10vw,150px) max(28px,calc((100vw - 1600px)/2 + 28px))">
-  <div data-r="r18" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:56px">
-    <h2 data-r="r11" data-reveal="" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(3.4rem,7vw,7.6rem);font-weight:400;line-height:.86;letter-spacing:-.05em">Gather around <em style="color:#59c3cf">ideas.</em></h2>
-    <a class="hv-5" href="https://parrishart.org/calendar/list/" target="_blank" rel="noreferrer" style="color:#f3f1ea;text-decoration:none;font-size:12px;font-weight:720;padding-bottom:6px;border-bottom:1px solid currentColor">Full calendar →</a>
-  </div>
-  <div class="evgrid" style="display:grid;gap:1px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.2)">
-    <a class="hv-1" data-r="r19" data-reveal="" href="https://parrishart.org/event/arts-eats-2026-2027/" target="_blank" rel="noreferrer" style="min-height:340px;padding:28px;background:#171915;color:#f3f1ea;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:background 220ms,color 220ms">
-      <div style="display:flex;align-items:baseline;gap:12px"><strong data-r="r20" style="font-family:'Instrument Serif',Georgia,serif;font-size:92px;font-weight:400;line-height:.8">02</strong><span style="font-size:11px;font-weight:750;letter-spacing:.14em">OCT</span></div>
-      <div style="display:grid;gap:10px"><span style="font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase">Teen program · 2:45–4:30 PM</span><h3 data-r="r21" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:2.2rem;font-weight:400;line-height:1">Arts &amp; Eats</h3></div>
-    </a>
-    <a class="hv-1" data-r="r19" data-reveal="" href="https://parrishart.org/event/docent-led-tours/2026-10-03/" target="_blank" rel="noreferrer" style="min-height:340px;padding:28px;background:#171915;color:#f3f1ea;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:background 220ms,color 220ms">
-      <div style="display:flex;align-items:baseline;gap:12px"><strong data-r="r20" style="font-family:'Instrument Serif',Georgia,serif;font-size:92px;font-weight:400;line-height:.8">03</strong><span style="font-size:11px;font-weight:750;letter-spacing:.14em">OCT</span></div>
-      <div style="display:grid;gap:10px"><span style="font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase">Tour · 2–3 PM</span><h3 data-r="r21" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:2.2rem;font-weight:400;line-height:1">Docent-Led Tour</h3></div>
-    </a>
-    <a class="hv-1" data-r="r19" data-reveal="" href="https://parrishart.org/event/free-admission-bank-of-america-cardholders-employees-4/2026-10-03/" target="_blank" rel="noreferrer" style="min-height:340px;padding:28px;background:#171915;color:#f3f1ea;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:background 220ms,color 220ms">
-      <div style="display:flex;align-items:baseline;gap:12px"><strong data-r="r20" style="font-family:'Instrument Serif',Georgia,serif;font-size:92px;font-weight:400;line-height:.8">03</strong><span style="font-size:11px;font-weight:750;letter-spacing:.14em">OCT</span></div>
-      <div style="display:grid;gap:10px"><span style="font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase">Special access · Oct 3–4</span><h3 data-r="r21" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:2.2rem;font-weight:400;line-height:1">Free Admission for Bank of America Cardholders</h3></div>
-    </a>
-    <a class="hv-1" data-r="r19" data-reveal="" href="https://parrishart.org/event/after-school-art-session-i-fall-2026/2026-10-05/" target="_blank" rel="noreferrer" style="min-height:340px;padding:28px;background:#171915;color:#f3f1ea;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:background 220ms,color 220ms">
-      <div style="display:flex;align-items:baseline;gap:12px"><strong data-r="r20" style="font-family:'Instrument Serif',Georgia,serif;font-size:92px;font-weight:400;line-height:.8">05</strong><span style="font-size:11px;font-weight:750;letter-spacing:.14em">OCT</span></div>
-      <div style="display:grid;gap:10px"><span style="font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase">For kids · 3:45–4:45 PM</span><h3 data-r="r21" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:2.2rem;font-weight:400;line-height:1">After-School Art | Session I</h3></div>
-    </a>
-  </div>
+<section id="visit" aria-label="Plan your visit" style="max-width:1600px;margin:0 auto;padding:clamp(56px,6vw,90px) 28px 0">
+  <div style="border-top:2px solid #111"><div class="p-info">
+    <a class="hv-2" href="https://parrishart.org/visit/" target="_blank" rel="noreferrer" style="border-right:1px solid rgba(17,17,17,.18)"><span>Admission</span><strong>Members get in free</strong><p>Book timed tickets online or at the front desk.</p><em>Buy tickets →</em></a>
+    <a class="hv-2" href="https://parrishart.org/visit/" target="_blank" rel="noreferrer" style="border-right:1px solid rgba(17,17,17,.18)"><span>Location</span><strong>279 Montauk Hwy, Water Mill, NY</strong><p>90 minutes from Manhattan.</p><em>How to get here →</em></a>
+    <a class="hv-2" href="https://parrishart.org/visit/" target="_blank" rel="noreferrer" style="border-right:1px solid rgba(17,17,17,.18)"><span>Opening Times</span><strong>Thu–Mon, 11 AM–5 PM</strong><p>Closed Tuesday &amp; Wednesday. Grounds open daily.</p><em>Plan your visit →</em></a>
+    <a href="https://parrishart.org/visit/" target="_blank" rel="noreferrer" class="p-free dots hv-3" style="padding:22px"><div><span>Explore for Free</span><p>Creativity Lounge, Gift Shop, Café, The Meadows &amp; Grounds — no ticket needed.</p><em>Discover →</em></div></a>
+  </div></div>
 </section>
 
-<section data-r="r22" id="about" data-screen-label="Architecture" style="position:relative;min-height:clamp(640px,90vh,960px);overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-end;padding:clamp(24px,4vw,64px)">
+<section class="m-statement">
+  <h2 data-reveal="" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(3.4rem,6.6vw,7.6rem);font-weight:400;line-height:.86;letter-spacing:-.05em">Art and Artists of the East End <em style="background:linear-gradient(transparent 70%,#65CBE1 70%)">Since 1898.</em></h2>
+  <div data-reveal=""><p style="margin:0 0 22px;color:#444;line-height:1.7">Fourteen acres of art and meadow in Water Mill, with a collection shaped by the region’s singular light and landscape.</p><a class="ul" href="#exhibitions">See what’s on view →</a></div>
+</section>
+
+<section id="exhibitions" data-screen-label="Exhibitions" style="padding:40px 0 clamp(60px,7vw,100px)">
+  <div style="max-width:1600px;margin:0 auto;padding:0 28px 44px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px">
+    <div data-reveal=""><p class="eyebrow">Now at the Parrish</p><h2 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(3.4rem,7vw,7.6rem);font-weight:400;line-height:.86;letter-spacing:-.05em">On View</h2></div>
+    <div style="display:flex;gap:12px;align-items:center"><a class="ul" href="https://parrishart.org/on-view/" target="_blank" rel="noreferrer" style="margin-right:12px">All exhibitions →</a><button class="p-arrow" type="button" data-act="prev" aria-label="Previous exhibitions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <button class="p-arrow" type="button" data-act="next" aria-label="Next exhibitions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div>
+  </div>
+  <div id="track" class="p-track" style="gap:24px;padding:0 max(28px,calc((100vw - 1600px)/2 + 28px));scroll-padding:0 max(28px,calc((100vw - 1600px)/2 + 28px));align-items:flex-start">
+    <a data-card="" class="m-card" href="https://parrishart.org/exhibitions/abstract-expressionism/" target="_blank" rel="noreferrer" style="flex:0 0 clamp(300px,44vw,680px)">
+      <div style="position:relative;overflow:hidden;aspect-ratio:1.3;background:#ddd"><img class="hv-4" src="./images/abstract-expressionism-960.webp" alt="Expressive abstract painting" loading="lazy" style="height:100%;object-fit:cover;transition:transform 700ms"/><span class="p-tag" style="position:absolute;top:0;left:0">Galleries</span></div>
+      <div style="display:flex;justify-content:space-between;gap:16px;margin-top:18px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase"><span>On view</span><span style="color:#555">Sep 27, 2026 — Feb 14, 2027</span></div>
+      <h3 style="margin:14px 0 0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(1.8rem,2.5vw,3.1rem);font-weight:400;line-height:1;letter-spacing:-.03em;text-wrap:balance">Abstract Expressionism: The East End, 1940 to Today</h3>
+    </a><a data-card="" class="m-card" href="https://parrishart.org/on-view/" target="_blank" rel="noreferrer" style="flex:0 0 clamp(280px,30vw,460px)">
+      <div style="position:relative;overflow:hidden;aspect-ratio:.86;background:#ddd"><img class="hv-4" src="./images/flower-nest-960.webp" alt="Living sculpture of woven branches" loading="lazy" style="height:100%;object-fit:cover;transition:transform 700ms"/><span class="p-tag" style="position:absolute;top:0;left:0">The Meadow</span></div>
+      <div style="display:flex;justify-content:space-between;gap:16px;margin-top:18px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase"><span>On view</span><span style="color:#555">Through Nov 30, 2026</span></div>
+      <h3 style="margin:14px 0 0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(1.8rem,2.5vw,3.1rem);font-weight:400;line-height:1;letter-spacing:-.03em;text-wrap:balance">Mamoun Nukumanu: Flower Nest</h3>
+    </a><a data-card="" class="m-card" href="https://parrishart.org/on-view/" target="_blank" rel="noreferrer" style="flex:0 0 clamp(300px,38vw,580px)">
+      <div style="position:relative;overflow:hidden;aspect-ratio:1.1;background:#ddd"><img class="hv-4" src="./images/until-the-moon-960.webp" alt="Gallery with contemporary sculpture" loading="lazy" style="height:100%;object-fit:cover;transition:transform 700ms"/><span class="p-tag" style="position:absolute;top:0;left:0">Galleries</span></div>
+      <div style="display:flex;justify-content:space-between;gap:16px;margin-top:18px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase"><span>On view</span><span style="color:#555">Across the galleries</span></div>
+      <h3 style="margin:14px 0 0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(1.8rem,2.5vw,3.1rem);font-weight:400;line-height:1;letter-spacing:-.03em;text-wrap:balance">Until the Moon Comes Over the Mountain</h3>
+    </a><a data-card="" class="m-card" href="https://parrishart.org/on-view/" target="_blank" rel="noreferrer" style="flex:0 0 clamp(300px,38vw,580px)">
+      <div style="position:relative;overflow:hidden;aspect-ratio:1.1;background:#ddd"><img class="hv-4" src="./uploads/Indiana-Installation-Stills-5-1400x1049.jpg" alt="Robert Indiana number sculptures in the meadow" loading="lazy" style="height:100%;object-fit:cover;transition:transform 700ms"/><span class="p-tag" style="position:absolute;top:0;left:0">South Meadow</span></div>
+      <div style="display:flex;justify-content:space-between;gap:16px;margin-top:18px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase"><span>On view</span><span style="color:#555">Through Jan 13, 2027</span></div>
+      <h3 style="margin:14px 0 0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(1.8rem,2.5vw,3.1rem);font-weight:400;line-height:1;letter-spacing:-.03em;text-wrap:balance">Robert Indiana: ONE Through ZERO (The Ten Numbers)</h3>
+    </a><a data-card="" class="m-card" href="https://parrishart.org/on-view/" target="_blank" rel="noreferrer" style="flex:0 0 clamp(280px,30vw,460px)">
+      <div style="position:relative;overflow:hidden;aspect-ratio:.86;background:#ddd"><img class="hv-4" src="./uploads/06.15.26-PARRISH-SONY-15-1400x933.jpg" alt="Will Ryman rose sculptures" loading="lazy" style="height:100%;object-fit:cover;transition:transform 700ms"/><span class="p-tag" style="position:absolute;top:0;left:0">South Meadow</span></div>
+      <div style="display:flex;justify-content:space-between;gap:16px;margin-top:18px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase"><span>On view</span><span style="color:#555">Through Mar 31, 2028</span></div>
+      <h3 style="margin:14px 0 0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(1.8rem,2.5vw,3.1rem);font-weight:400;line-height:1;letter-spacing:-.03em;text-wrap:balance">Will Ryman: Shanghai 6</h3>
+    </a><a data-card="" href="#upcoming" class="m-upcard" style="flex:0 0 clamp(240px,24vw,360px)">
+      <span class="dots-w" aria-hidden="true" style="position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;opacity:.3"></span>
+      <span class="p-tag" style="position:relative">Upcoming · Opens Feb 27, 2027</span>
+      <span style="position:relative;display:grid;gap:16px"><span style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(2.2rem,2.8vw,3.4rem);line-height:.95">Extra Dimension</span><span style="font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#65CBE1">Upcoming exhibitions →</span></span>
+    </a>
+    <div aria-hidden="true" style="flex:none;width:1px"></div>
+  </div>
+  <div style="max-width:1600px;margin:36px auto 0;padding:0 28px"><div style="height:3px;background:#e6e6e6"><div id="bar" style="height:100%;background:#65CBE1;transform-origin:left;transform:scaleX(.3)"></div></div></div>
+</section>
+
+<section id="upcoming" aria-labelledby="up-title" style="max-width:1600px;margin:0 auto;padding:0 28px clamp(80px,9vw,140px)">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:44px;border-top:1px solid rgba(17,17,17,.18);margin-bottom:36px">
+    <div><p class="eyebrow">Coming to the Parrish</p><h2 id="up-title" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(3rem,5vw,5.6rem);font-weight:400;line-height:.86;letter-spacing:-.05em">Upcoming Exhibitions</h2></div>
+    <a class="ul" href="https://parrishart.org/upcoming-exhibitions/" target="_blank" rel="noreferrer">All upcoming exhibitions →</a>
+  </div>
+  <div class="p-upg"><a class="p-up p-up--black" href="https://parrishart.org/upcoming-exhibitions/" target="_blank" rel="noreferrer"><span class="p-tag">Feb 27 – Jun 13, 2027</span><div style="position:relative"><h3>Extra Dimension</h3><p>Teresa Baker, Senga Nengudi, Louise Nevelson, Virginia Overton, Sturtevant</p><em>Learn more →</em></div></a><a class="p-up p-up--blue" href="https://parrishart.org/upcoming-exhibitions/" target="_blank" rel="noreferrer"><span class="p-tag">Apr 3 – Sep 6, 2027</span><div style="position:relative"><h3>Joan Semmel: My Own Muse</h3><em>Learn more →</em></div></a><a class="p-up p-up--dots" href="https://parrishart.org/upcoming-exhibitions/" target="_blank" rel="noreferrer"><span class="dots" aria-hidden="true"></span><span class="p-tag">May 8 – Sep 26, 2027</span><div style="position:relative"><h3>Pat Steir: Color Wheel and Waterfalls</h3><em>Learn more →</em></div></a><a class="p-up p-up--white" href="https://parrishart.org/upcoming-exhibitions/" target="_blank" rel="noreferrer"><span class="p-tag">Sep 18, 2027 – Apr 9, 2028</span><div style="position:relative"><h3>Kahlo-O’Keeffe in Parallel</h3><em>Learn more →</em></div></a></div>
+</section>
+
+<section id="events" data-screen-label="Events" style="background:#111;color:#f3f3f3;padding:clamp(80px,10vw,150px) max(28px,calc((100vw - 1600px)/2 + 28px))">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:56px">
+    <h2 data-reveal="" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(3.4rem,7vw,7.6rem);font-weight:400;line-height:.86;letter-spacing:-.05em">Upcoming <em style="color:#65CBE1">events.</em></h2>
+    <a class="hv-5" href="https://parrishart.org/calendar/list/" target="_blank" rel="noreferrer" style="color:#f3f3f3;text-decoration:none;font-size:12px;font-weight:720;padding-bottom:6px;border-bottom:2px solid #65CBE1">Full calendar →</a>
+  </div>
+  <div class="m-evgrid"><a data-reveal="" class="m-ev" href="https://parrishart.org/event/arts-eats-2026-2027/" target="_blank" rel="noreferrer">
+      <div class="m-ev__img"><img src="./images/gallery-interior-960.webp" alt="" loading="lazy" style="height:100%;object-fit:cover"/></div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-top:22px"><strong style="font-family:'Instrument Serif',Georgia,serif;font-size:72px;font-weight:400;line-height:.8">02</strong><span style="font-size:11px;font-weight:750;letter-spacing:.14em">OCT</span></div>
+      <div style="display:grid;gap:10px;margin-top:auto;padding-top:22px"><span class="m-ev__type">Teen program · 2:45–4:30 PM</span><h3 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:2rem;font-weight:400;line-height:1">Arts &amp; Eats</h3></div>
+    </a><a data-reveal="" class="m-ev" href="https://parrishart.org/event/docent-led-tours/2026-10-03/" target="_blank" rel="noreferrer">
+      <div class="m-ev__img"><img src="./images/until-the-moon-960.webp" alt="" loading="lazy" style="height:100%;object-fit:cover"/></div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-top:22px"><strong style="font-family:'Instrument Serif',Georgia,serif;font-size:72px;font-weight:400;line-height:.8">03</strong><span style="font-size:11px;font-weight:750;letter-spacing:.14em">OCT</span></div>
+      <div style="display:grid;gap:10px;margin-top:auto;padding-top:22px"><span class="m-ev__type">Tour · 2–3 PM</span><h3 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:2rem;font-weight:400;line-height:1">Docent-Led Tour</h3></div>
+    </a><a data-reveal="" class="m-ev" href="https://parrishart.org/event/free-admission-bank-of-america-cardholders-employees-4/2026-10-03/" target="_blank" rel="noreferrer">
+      <div class="m-ev__img"><img src="./images/architecture-meadow-960.webp" alt="" loading="lazy" style="height:100%;object-fit:cover"/></div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-top:22px"><strong style="font-family:'Instrument Serif',Georgia,serif;font-size:72px;font-weight:400;line-height:.8">03</strong><span style="font-size:11px;font-weight:750;letter-spacing:.14em">OCT</span></div>
+      <div style="display:grid;gap:10px;margin-top:auto;padding-top:22px"><span class="m-ev__type">Special access · Oct 3–4</span><h3 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:2rem;font-weight:400;line-height:1">Free Admission for Bank of America Cardholders</h3></div>
+    </a><a data-reveal="" class="m-ev" href="https://parrishart.org/event/after-school-art-session-i-fall-2026/2026-10-05/" target="_blank" rel="noreferrer">
+      <div class="m-ev__img"><img src="./images/flower-nest-480.webp" alt="" loading="lazy" style="height:100%;object-fit:cover"/></div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-top:22px"><strong style="font-family:'Instrument Serif',Georgia,serif;font-size:72px;font-weight:400;line-height:.8">05</strong><span style="font-size:11px;font-weight:750;letter-spacing:.14em">OCT</span></div>
+      <div style="display:grid;gap:10px;margin-top:auto;padding-top:22px"><span class="m-ev__type">For kids · 3:45–4:45 PM</span><h3 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:2rem;font-weight:400;line-height:1">After-School Art | Session I</h3></div>
+    </a></div>
+</section>
+
+<section id="about" data-screen-label="Architecture" style="position:relative;min-height:clamp(640px,90vh,960px);overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-end;padding:clamp(24px,4vw,64px)">
   <img src="./images/architecture-meadow-960.webp" alt="The long, low Parrish Art Museum building set in a meadow" data-parallax="0.12" style="position:absolute;inset:0;height:100%;object-fit:cover;will-change:transform"/>
-  <div data-reveal="" style="position:relative;width:min(100%,520px);background:#f1efe8;padding:clamp(28px,4vw,56px)">
-    <p style="margin:0 0 22px;font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:#216d74">Visit · A museum of place</p>
+  <div data-reveal="" style="position:relative;width:min(100%,520px);background:#fff;padding:clamp(28px,4vw,56px)">
+    <p class="eyebrow">Visit · A museum of place</p>
     <h2 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(2.6rem,4vw,4.4rem);font-weight:400;line-height:.92;letter-spacing:-.04em">Light, water, sky—and room to see differently.</h2>
-    <p style="margin:26px 0;color:#4c544f;line-height:1.7;text-wrap:pretty">Herzog &amp; de Meuron’s north-lit galleries stretch across fourteen acres in Water Mill, 90 minutes from Manhattan. Galleries open Thu–Mon, 11 AM–5 PM.</p>
+    <p style="margin:26px 0;color:#4a4a4a;line-height:1.7;text-wrap:pretty">Herzog &amp; de Meuron’s north-lit galleries stretch across fourteen acres in Water Mill, 90 minutes from Manhattan.</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px">
-      <a class="hv-1" href="https://parrishart.org/visit/" target="_blank" rel="noreferrer" style="padding:14px 18px;background:#171915;color:#fff;text-decoration:none;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.08em">Plan your visit</a>
-      <a class="hv-3" href="https://parrishart.org/about/architecture/" target="_blank" rel="noreferrer" style="padding:14px 18px;border:1px solid #171915;color:#171915;text-decoration:none;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.08em">The architecture</a>
+      <a class="hv-1" href="https://parrishart.org/visit/" target="_blank" rel="noreferrer" style="padding:14px 18px;background:#111;color:#fff;text-decoration:none;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.08em">Plan your visit</a>
+      <a class="hv-6" href="https://parrishart.org/about/architecture/" target="_blank" rel="noreferrer" style="padding:14px 18px;border:1px solid #111;color:#111;text-decoration:none;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.08em">The architecture</a>
     </div>
   </div>
 </section>
 
-<section data-r="r23" data-screen-label="Membership" style="background:#59c3cf;color:#171915;padding:clamp(90px,11vw,170px) 28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:40px">
-  <p style="margin:0;font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase">Belong here</p>
-  <h2 data-r="r24" data-reveal="" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(4rem,11vw,12rem);font-weight:400;line-height:.84;letter-spacing:-.055em">Keep art<br/><em>in motion.</em></h2>
-  <p data-reveal="" style="margin:0;max-width:520px;font-size:16px;line-height:1.7;text-wrap:pretty">Unlimited admission, exhibition previews, artist-led experiences, and a closer connection to the Parrish community.</p>
-  <a class="hv-6" href="https://parrishart.org/support/membership/" target="_blank" rel="noreferrer" style="padding:18px 22px;background:#171915;color:#fff;text-decoration:none;font-size:12px;font-weight:760;text-transform:uppercase;letter-spacing:.08em;transition:transform 200ms">Become a member</a>
+<section id="join" data-screen-label="Membership" style="position:relative;overflow:hidden;background:#fff;color:#111;padding:clamp(90px,11vw,170px) 28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:40px">
+  <span class="dots" aria-hidden="true" style="position:absolute;left:clamp(-60px,-3vw,-20px);top:clamp(40px,6vw,90px);width:clamp(120px,16vw,240px);height:clamp(120px,16vw,240px);border-radius:50%"></span>
+  <span class="dots" aria-hidden="true" style="position:absolute;right:clamp(-60px,-3vw,-20px);bottom:clamp(40px,6vw,90px);width:clamp(90px,11vw,170px);height:clamp(90px,11vw,170px);border-radius:50%"></span>
+  <p class="eyebrow" style="position:relative;margin:0">Join &amp; Give</p>
+  <h2 data-reveal="" style="position:relative;margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(4rem,11vw,12rem);font-weight:400;line-height:.84;letter-spacing:-.055em">Keep art<br/><em>in motion.</em></h2>
+  <p data-reveal="" style="position:relative;margin:0;max-width:520px;font-size:16px;line-height:1.7;text-wrap:pretty">Unlimited admission, exhibition previews, artist-led experiences, and a closer connection to the Parrish community.</p>
+  <a class="hv-1" href="https://parrishart.org/support/membership/" target="_blank" rel="noreferrer" style="position:relative;padding:18px 22px;background:#111;color:#fff;text-decoration:none;font-size:12px;font-weight:760;text-transform:uppercase;letter-spacing:.08em">Become a member</a>
+</section>
+
+<section class="p-stay" aria-labelledby="stay-title" style="padding:clamp(80px,9vw,130px) max(28px,calc((100vw - 1600px)/2 + 28px))">
+  <div class="dots" aria-hidden="true"></div>
+  <div class="p-stay__in">
+    <div><h2 id="stay-title">Stay<br/>Connected</h2><p class="p-stay__msg">Receive the Latest News about Exhibitions, Programs, and Events</p></div>
+    <div>
+      <div data-state="joined" style="display:contents" hidden><p class="p-ok">Thank you — you’re on the list.</p></div>
+      <div data-state="notJoined" style="display:contents">
+        <label for="stay-email">Email address</label>
+        <div class="p-field"><input id="stay-email" type="email" autocomplete="email" placeholder="you@example.com"><button type="button" data-act="join">Sign up</button></div>
+      </div>
+      <div class="p-soc"><a href="https://www.instagram.com/parrishartmuseum/" aria-label="Instagram" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg></a><a href="#top" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"></path></svg></a><a href="#top" aria-label="Vimeo"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 7.4c-.1 1.9-1.4 4.5-4 7.9-2.7 3.5-4.9 5.2-6.8 5.2-1.1 0-2.1-1-2.9-3.1L6.7 11.8C6.1 9.7 5.5 8.7 4.8 8.7c-.1 0-.6.3-1.4.9L2.5 8.4l2.6-2.3c1.2-1 2-1.6 2.6-1.6 1.4-.1 2.3.8 2.6 2.9.4 2.3.6 3.7.7 4.2.4 1.9.9 2.8 1.4 2.8.4 0 1-.6 1.8-1.9.8-1.3 1.3-2.2 1.3-2.9.1-1.1-.3-1.6-1.3-1.6-.5 0-.9.1-1.4.3.9-3 2.7-4.5 5.3-4.4 1.9.1 2.8 1.3 2.8 3.5z"></path></svg></a><a href="#top" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"></path></svg></a><a href="#top" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a3 3 0 00-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 002 8.2 31 31 0 001.6 12 31 31 0 002 15.8a3 3 0 002.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 002.1-2.1c.4-1.2.4-3.8.4-3.8s0-2.6-.4-3.8zM10 15V9l5.2 3z"></path></svg></a></div>
+    </div>
+  </div>
 </section>
 </main>
-
-<footer data-r="r25" style="background:#171915;color:#f5f3ec;padding:70px max(28px,calc((100vw - 1600px)/2 + 28px)) 24px">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.2)">
-    <a href="#top" style="display:flex;flex-direction:column;text-decoration:none;color:#f7f5ef;font-size:clamp(1.6rem,3vw,3rem);font-weight:800;line-height:.92;letter-spacing:-.045em"><span>PARRISH</span><span style="color:#59c3cf">ART MUSEUM</span></a>
-    <div data-r="r26" style="display:flex;flex-wrap:wrap;gap:40px 70px;font-size:12px;line-height:1.8;color:rgba(255,255,255,.85)">
-      <p style="margin:0">279 Montauk Highway<br/>Water Mill, NY 11976</p>
-      <p style="margin:0">Galleries Thu–Mon, 11–5<br/>Grounds daily, 11–5</p>
-      <p style="margin:0"><a class="hv-5" href="https://www.instagram.com/parrishartmuseum/" target="_blank" rel="noreferrer" style="color:#fff;text-decoration:none">Instagram</a><br/><a class="hv-5" href="https://parrishart.org/visit/accessibility/" target="_blank" rel="noreferrer" style="color:#fff;text-decoration:none">Accessibility</a></p>
+<footer class="p-foot" style="padding:72px max(28px,calc((100vw - 1600px)/2 + 28px)) 24px">
+  <div class="p-foot__top">
+    <a href="#top" class="p-foot__wm" aria-label="Parrish Art Museum, home"><span>PARRISH</span><span>ART MUSEUM</span></a>
+    <div class="p-fnews">
+      <p>Sign up for our newsletter.</p>
+      <div data-state="footJoined" style="display:contents" hidden><p style="margin:0;font-size:16px;font-weight:600">Thank you — you’re on the list.</p></div>
+      <div data-state="footNotJoined" style="display:contents">
+        <label for="foot-email">Email address</label>
+        <div class="p-fnews__f"><input id="foot-email" type="email" autocomplete="email" placeholder="you@example.com"><button type="button" data-act="footJoin">Sign up →</button></div>
+      </div>
+      <div class="p-fsoc"><a href="https://www.instagram.com/parrishartmuseum/" aria-label="Instagram" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg></a><a href="#top" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"></path></svg></a><a href="#top" aria-label="Vimeo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 7.4c-.1 1.9-1.4 4.5-4 7.9-2.7 3.5-4.9 5.2-6.8 5.2-1.1 0-2.1-1-2.9-3.1L6.7 11.8C6.1 9.7 5.5 8.7 4.8 8.7c-.1 0-.6.3-1.4.9L2.5 8.4l2.6-2.3c1.2-1 2-1.6 2.6-1.6 1.4-.1 2.3.8 2.6 2.9.4 2.3.6 3.7.7 4.2.4 1.9.9 2.8 1.4 2.8.4 0 1-.6 1.8-1.9.8-1.3 1.3-2.2 1.3-2.9.1-1.1-.3-1.6-1.3-1.6-.5 0-.9.1-1.4.3.9-3 2.7-4.5 5.3-4.4 1.9.1 2.8 1.3 2.8 3.5z"></path></svg></a><a href="#top" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"></path></svg></a><a href="#top" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a3 3 0 00-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 002 8.2 31 31 0 001.6 12 31 31 0 002 15.8a3 3 0 002.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 002.1-2.1c.4-1.2.4-3.8.4-3.8s0-2.6-.4-3.8zM10 15V9l5.2 3z"></path></svg></a></div>
     </div>
   </div>
-  <div style="padding-top:22px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:rgba(255,255,255,.85);font-size:11px;letter-spacing:.08em;text-transform:uppercase"><p style="margin:0">Parrish Art Museum</p><p style="margin:0">Redesign concept · Option 1 Masthead</p></div>
+  <div class="p-fgrid">
+    <div><span>Museum Hours</span><p>Galleries<br/>Thu–Mon, 11 AM–5 PM</p><p>Grounds<br/>Daily, 11 AM–5 PM</p></div>
+    <div><span>Find Us</span><address>279 Montauk Highway<br/>Water Mill, NY 11976</address><a href="tel:+16312832118">631-283-2118</a><a href="https://parrishart.org/visit/" target="_blank" rel="noreferrer">Directions ↗</a></div>
+    <div><span>Explore</span><a href="#exhibitions">Exhibitions</a><a href="#events">Calendar</a><a href="#join">Membership</a><a href="https://parrishart.org/visit/accessibility/" target="_blank" rel="noreferrer">Accessibility</a></div>
+    <div><span>Work With Us</span><p>Jobs, internships, and calls for artists.</p><a class="p-opp" href="#top">Opportunities →</a></div>
+  </div>
+  <div class="p-fbot"><p>© 2026 Parrish Art Museum</p><p>Redesign concept · Option 1 Masthead</p><a href="#top" style="color:inherit;text-decoration:none">Back to top ↑</a></div>
 </footer>
 </div>
 <script src="./concept.js"></script>

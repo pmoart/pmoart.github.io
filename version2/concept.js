@@ -45,7 +45,7 @@
     if (counted) return; counted = true;
     const t0 = performance.now(), end = 3600;
     const step = t => {
-      const p = Math.min(1, (t - t0) / 1800), e = 1 - Math.pow(1 - p, 3);
+      const p = Math.max(0, Math.min(1, (t - t0) / 1800)), e = 1 - Math.pow(1 - p, 3);
       count.textContent = Math.round(end * e).toLocaleString() + (p === 1 ? '+' : '');
       if (p < 1) requestAnimationFrame(step);
     };
